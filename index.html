@@ -7,6 +7,8 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="description" content="TEND GROUP — 더 나은 디지털 경험을 만드는 서비스를 기획하고 운영합니다.">
 <title>TEND GROUP — Ideas into Experience</title>
+<link rel="icon" type="image/png" href="./TGP_20261203_224717_0002.png">
+<link rel="apple-touch-icon" href="./TGP_20261203_224717_0002.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&family=Noto+Sans+KR:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -23,10 +25,7 @@ button{font:inherit}
 .header{height:78px;position:fixed;z-index:100;top:0;left:0;width:100%;display:flex;align-items:center;justify-content:space-between;padding:0 max(5.5%,calc((100% - 1240px)/2));transition:background .35s,border .35s,backdrop-filter .35s;border-bottom:1px solid transparent}
 .header.scrolled{background:rgba(247,248,251,.82);backdrop-filter:blur(18px);border-color:rgba(220,225,235,.8)}
 .brand{font-size:21px;font-weight:900;letter-spacing:-.075em;display:flex;align-items:center;gap:9px}
-.brand-mark{width:25px;height:25px;position:relative;display:inline-block}
-.brand-mark:before,.brand-mark:after{content:"";position:absolute;border-radius:8px;transform:skew(-18deg)}
-.brand-mark:before{inset:1px 7px 1px 1px;background:var(--blue)}
-.brand-mark:after{inset:1px 1px 1px 9px;background:#9bb5ff;mix-blend-mode:multiply}
+.brand-logo{width:30px;height:30px;display:block;flex:0 0 auto;object-fit:cover;object-position:center;border-radius:8px;background:#fff;box-shadow:0 2px 8px rgba(20,35,70,.08)}
 .brand small{font-size:9px;letter-spacing:.17em;color:#7b8290;font-weight:800;margin-left:1px}
 .nav{display:flex;align-items:center;gap:35px;font-size:12px;font-weight:700;color:#515968}
 .nav a{transition:color .2s}.nav a:hover{color:var(--blue)}
@@ -171,7 +170,7 @@ button{font:inherit}
 .section{padding:100px 25px}.intro-top,.outlook-inner{grid-template-columns:1fr;gap:35px}.intro-aside{max-width:470px}.statement{margin-top:65px;display:block}.statement span{display:block;margin-top:20px}.principle-head,.service-head,.platform-top{display:block}.principle-head .section-lead,.service-head .section-lead,.platform-top .section-lead{margin-top:22px}.principle{grid-template-columns:50px 1fr;gap:12px}.principle p{grid-column:2}.service-feature{grid-template-columns:1fr}.service-copy{padding:38px 30px 35px;min-height:390px}.service-art{min-height:340px}.platform-grid{grid-template-columns:1fr 1fr}.platform-item{min-height:215px}.outlook-inner{gap:45px}.closing{padding-top:115px;padding-bottom:110px}
 }
 @media(max-width:520px){
-.brand{font-size:19px}.brand-mark{width:22px;height:22px}.nav{gap:0}.nav-cta{padding:10px 13px;font-size:10px}.hero{min-height:710px}.hero h1{font-size:clamp(51px,13vw,68px)}.hero-actions{gap:17px;flex-wrap:wrap}.btn{padding:15px 18px 15px 21px;font-size:12px}.text-link{font-size:11px}.section{padding:84px 22px}.section h2{font-size:39px}.section-lead{font-size:14px}.principle{padding:27px 0;grid-template-columns:35px 1fr}.principle h3{font-size:22px}.principle p{font-size:12px}.service-copy{padding:33px 24px;min-height:370px}.service-copy h3{font-size:51px}.service-art{min-height:285px}.dashboard{width:88%;padding:14px}.dash-content{grid-template-columns:52px 1fr}.platform-grid{grid-template-columns:1fr}.platform-item{min-height:unset;padding:25px}.platform-icon{margin-bottom:22px}.outlook-quote{font-size:31px}.closing h2{font-size:53px}.footer{padding:35px 23px 23px}.footer-top{display:block;padding-bottom:30px}.footer-note{text-align:left;margin-top:25px}.footer-bottom{font-size:8px;gap:15px;flex-wrap:wrap}
+.brand{font-size:19px}.brand-logo{width:27px;height:27px}.nav{gap:0}.nav-cta{padding:10px 13px;font-size:10px}.hero{min-height:710px}.hero h1{font-size:clamp(51px,13vw,68px)}.hero-actions{gap:17px;flex-wrap:wrap}.btn{padding:15px 18px 15px 21px;font-size:12px}.text-link{font-size:11px}.section{padding:84px 22px}.section h2{font-size:39px}.section-lead{font-size:14px}.principle{padding:27px 0;grid-template-columns:35px 1fr}.principle h3{font-size:22px}.principle p{font-size:12px}.service-copy{padding:33px 24px;min-height:370px}.service-copy h3{font-size:51px}.service-art{min-height:285px}.dashboard{width:88%;padding:14px}.dash-content{grid-template-columns:52px 1fr}.platform-grid{grid-template-columns:1fr}.platform-item{min-height:unset;padding:25px}.platform-icon{margin-bottom:22px}.outlook-quote{font-size:31px}.closing h2{font-size:53px}.footer{padding:35px 23px 23px}.footer-top{display:block;padding-bottom:30px}.footer-note{text-align:left;margin-top:25px}.footer-bottom{font-size:8px;gap:15px;flex-wrap:wrap}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 </style>
@@ -179,7 +178,7 @@ button{font:inherit}
 <body>
 <div class="progress"><i id="progressBar"></i></div>
 <header class="header" id="header">
-<a class="brand" href="#top"><i class="brand-mark"></i>TEND<small>GROUP</small></a>
+<a class="brand" href="#top"><img class="brand-logo" src="./TGP_20261203_224717_0002.png" alt="">TEND<small>GROUP</small></a>
 <nav class="nav" aria-label="주 메뉴">
 <a href="#about">ABOUT</a><a href="#principles">PRINCIPLES</a><a href="#services">SERVICES</a><a href="#vision">VISION</a><a href="#contact">CONTACT</a>
 <a class="nav-cta" href="https://tend.tendsite.shop/" target="_blank" rel="noopener">TEND 바로가기 ↗</a>
@@ -287,7 +286,7 @@ button{font:inherit}
 </section>
 </main>
 <footer class="footer">
-<div class="footer-top"><a class="brand" href="#top"><i class="brand-mark"></i>TEND<small>GROUP</small></a><div class="footer-note">Ideas into Experience.<br>Building thoughtful digital services.</div></div>
+<div class="footer-top"><a class="brand" href="#top"><img class="brand-logo" src="./TGP_20261203_224717_0002.png" alt="">TEND<small>GROUP</small></a><div class="footer-note">Ideas into Experience.<br>Building thoughtful digital services.</div></div>
 <div class="footer-bottom"><span>© 2026 TEND GROUP. ALL RIGHTS RESERVED.</span><span>INDEPENDENT DIGITAL GROUP</span></div>
 </footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>

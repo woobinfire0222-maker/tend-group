@@ -66,9 +66,9 @@ button{font:inherit}
 .statement strong{font-size:clamp(24px,3.2vw,42px);line-height:1.35;letter-spacing:-.06em;max-width:790px}
 .statement span{font-size:10px;letter-spacing:.15em;color:#9aa2b0;font-weight:800;white-space:nowrap;padding-top:10px}
 .marquee-wrap{overflow:hidden;background:var(--blue);color:white;padding:25px 0}
-.marquee{display:flex;white-space:nowrap;width:max-content;animation:marquee 28s linear infinite}
-.marquee span{font-size:clamp(27px,4vw,48px);font-weight:900;letter-spacing:-.06em;padding-right:42px}
-.marquee b{color:#b9ccff;font-weight:500}
+.marquee{display:flex;flex-wrap:nowrap;white-space:nowrap;width:max-content;will-change:transform;animation:marquee 28s linear infinite}
+.marquee span{display:block;flex:0 0 auto;font-size:clamp(27px,4vw,48px);font-weight:900;letter-spacing:-.06em;padding-right:42px}
+.marquee-wrap:hover .marquee{animation-play-state:paused}
 .principles{background:#f3f5f9}
 .principle-head{display:flex;align-items:end;justify-content:space-between;gap:40px;margin-bottom:65px}
 .principle-head .section-lead{max-width:360px;margin:0}
@@ -136,9 +136,8 @@ button{font:inherit}
 @keyframes breathe{from{transform:translateY(-48%) scale(.92)}to{transform:translateY(-48%) scale(1.08)}}
 @keyframes orbit{to{transform:translateY(-48%) rotate(342deg)}}
 @keyframes float{0%,100%{transform:rotateY(-13deg) rotateX(5deg) translateY(0)}50%{transform:rotateY(-9deg) rotateX(3deg) translateY(-13px)}}
-@keyframes marquee{to{transform:translateX(-50%)}}
+@keyframes marquee{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
 @keyframes scrollline{0%,100%{transform:scaleY(.65);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}}
-
 .contact-section{background:#f1f4fa;padding-top:135px;padding-bottom:140px}
 .contact-grid{display:grid;grid-template-columns:.82fr 1.18fr;gap:8%;align-items:start;max-width:1160px;margin:0 auto}
 .contact-intro{position:sticky;top:125px}
@@ -166,7 +165,6 @@ button{font:inherit}
 .contact-privacy{border-top:1px solid #edf0f5;margin-top:22px;padding-top:15px;color:#9aa2af;font-size:10px}
 @media(max-width:800px){.contact-grid{grid-template-columns:1fr;gap:42px}.contact-intro{position:static}.contact-section{padding-top:100px;padding-bottom:105px}}
 @media(max-width:520px){.contact-fields{grid-template-columns:1fr}.contact-wide{grid-column:auto}.contact-form{padding:24px 20px;border-radius:20px}.contact-form-bottom{align-items:stretch;flex-direction:column}.contact-form-bottom button{justify-content:space-between}.contact-form-bottom p{max-width:none}}
-
 @media(max-width:800px){
 .header{height:68px;padding:0 23px}.nav{gap:17px}.nav a:not(.nav-cta){display:none}
 .hero{min-height:760px;height:94svh;padding:110px 25px 90px}.hero h1{font-size:clamp(57px,12vw,88px)}.hero-glow{width:540px;height:540px;right:-260px}.hero-orbit{width:100vw;right:-35%;opacity:.7}.hero-side{right:3%;font-size:100px;opacity:.55}.hero-desc{font-size:14px}.scroll-cue{left:25px;bottom:25px}.hero-index{right:25px;bottom:31px}
@@ -206,7 +204,7 @@ button{font:inherit}
 </div>
 <div class="statement reveal"><strong>기술을 위한 기술이 아니라,<br>사람에게 의미 있는 경험을 만들기 위해.</strong><span>OUR POINT OF VIEW</span></div>
 </section>
-<div class="marquee-wrap" aria-label="TEND GROUP 핵심 가치"><div class="marquee"><span>THINK <b>·</b> BUILD <b>·</b> IMPROVE <b>·</b> THINK <b>·</b> BUILD <b>·</b> IMPROVE <b>·</b>&nbsp;</span><span>THINK <b>·</b> BUILD <b>·</b> IMPROVE <b>·</b> THINK <b>·</b> BUILD <b>·</b> IMPROVE <b>·</b>&nbsp;</span></div></div>
+<div class="marquee-wrap" aria-label="TEND GROUP 핵심 가치"><div class="marquee"><span>THINK <b>·</b> BUILD <b>·</b> IMPROVE <b>·</b> THINK <b>·</b> BUILD <b>·</b> IMPROVE <b>·</b>&nbsp;</span><span aria-hidden="true">THINK <b>·</b> BUILD <b>·</b> IMPROVE <b>·</b> THINK <b>·</b> BUILD <b>·</b> IMPROVE <b>·</b>&nbsp;</span></div></div>
 <section class="section principles" id="principles">
 <div class="principle-head">
 <div class="reveal"><div class="section-kicker">02 / HOW WE THINK</div><h2>좋은 서비스는<br>좋은 고민에서<br>시작됩니다.</h2></div>
@@ -264,7 +262,6 @@ button{font:inherit}
 <section class="section closing">
 <div class="reveal"><div class="section-kicker">LET'S MAKE IT BETTER</div><h2>Ideas become<br><span>experience.</span></h2><p>생각을 현실로 연결하는 일.<br>TEND GROUP의 다음 이야기를 기대해 주세요.</p><a class="btn btn-primary" href="https://tend.tendsite.shop/" target="_blank" rel="noopener">TEND 이용하기 <span class="btn-arrow">↗</span></a></div>
 </section>
-
 <section class="section contact-section" id="contact">
   <div class="contact-grid">
     <div class="contact-intro reveal">

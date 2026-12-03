@@ -40,17 +40,15 @@
     submit.innerHTML = "접수 중…";
     say("문의 내용을 전송하고 있어요.");
     try {
-      const { data, error } = await client.from("group_inquiries").insert(payload).select("id").single();
-      if (error) throw error;
-      const { error: emailError, data: emailResult } = await client.functions.invoke("group-inquiry-email", {
-        body: { action: "receipt", inquiry_id: data.id }
+      const { data, error } = await client.functions.invoke("group-inquiry-email", {
+        body: { action: "submit", payload, website: String(values.website || "").trim() }
       });
+      if (error || data?.error || !data?.success) throw error || new Error(data?.error || "문의 접수에 실패했습니다.");
       form.reset();
-      if (emailError || emailResult?.error) {
-        console.error("TEND GROUP receipt email failed:", emailError || emailResult?.error);
-        say("문의는 정상적으로 접수됐어요. 다만 접수 확인 이메일 발송에 실패했어요. 답변은 입력하신 이메일로 보내드릴게요.", true);
-      } else {
+      if (data.email_sent) {
         say("문의가 접수됐어요. 입력하신 이메일로 접수 확인 메일을 보냈어요.");
+      } else {
+        say("문의는 정상적으로 접수됐어요. 다만 접수 확인 이메일 발송에 실패했어요. 답변은 입력하신 이메일로 보내드릴게요.", true);
       }
     } catch (error) {
       console.error("TEND GROUP inquiry submission failed:", error);

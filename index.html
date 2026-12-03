@@ -138,6 +138,35 @@ button{font:inherit}
 @keyframes float{0%,100%{transform:rotateY(-13deg) rotateX(5deg) translateY(0)}50%{transform:rotateY(-9deg) rotateX(3deg) translateY(-13px)}}
 @keyframes marquee{to{transform:translateX(-50%)}}
 @keyframes scrollline{0%,100%{transform:scaleY(.65);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}}
+
+.contact-section{background:#f1f4fa;padding-top:135px;padding-bottom:140px}
+.contact-grid{display:grid;grid-template-columns:.82fr 1.18fr;gap:8%;align-items:start;max-width:1160px;margin:0 auto}
+.contact-intro{position:sticky;top:125px}
+.contact-intro h2{font-size:clamp(42px,5.8vw,72px);line-height:1.12;letter-spacing:-.08em;font-weight:900;margin:0;word-break:keep-all}
+.contact-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:34px}
+.contact-meta span{font-size:9px;letter-spacing:.1em;font-weight:800;color:#63718a;border:1px solid #d9e0ed;border-radius:999px;padding:9px 12px}
+.contact-form{background:#fff;border:1px solid #e4e9f2;border-radius:25px;padding:clamp(24px,4vw,42px);box-shadow:0 24px 65px rgba(28,48,91,.07)}
+.contact-form-head{display:grid;gap:8px;margin-bottom:28px}
+.contact-form-head>span{font-size:9px;letter-spacing:.18em;color:var(--blue);font-weight:900}
+.contact-form-head strong{font-size:28px;letter-spacing:-.06em;font-weight:900}
+.contact-form-head p{margin:0;color:#818b9b;font-size:12px}
+.contact-fields{display:grid;grid-template-columns:1fr 1fr;gap:19px 14px}
+.contact-fields label{display:grid;gap:8px;font-size:11px;font-weight:800;color:#495366}
+.contact-fields input,.contact-fields select,.contact-fields textarea{width:100%;border:1px solid #e2e7ef;background:#f9fafe;border-radius:12px;padding:14px 15px;font:inherit;font-size:13px;color:#161b27;outline:none;transition:border .2s,box-shadow .2s;min-width:0}
+.contact-fields input,.contact-fields select{height:48px}
+.contact-fields textarea{resize:vertical;min-height:150px;line-height:1.7}
+.contact-fields input:focus,.contact-fields select:focus,.contact-fields textarea:focus{border-color:#83a3ff;box-shadow:0 0 0 4px rgba(56,109,244,.09);background:#fff}
+.contact-fields input::placeholder,.contact-fields textarea::placeholder{color:#a3abba;font-weight:400}
+.contact-wide{grid-column:1/-1}
+.contact-honey{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+.contact-form-bottom{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:24px}
+.contact-form-bottom p{margin:0;color:#8992a1;font-size:10px;line-height:1.7;max-width:260px}
+.contact-form-bottom button{border:0;cursor:pointer;white-space:nowrap}
+.contact-form-bottom button:disabled{opacity:.55;cursor:wait;transform:none}
+.contact-privacy{border-top:1px solid #edf0f5;margin-top:22px;padding-top:15px;color:#9aa2af;font-size:10px}
+@media(max-width:800px){.contact-grid{grid-template-columns:1fr;gap:42px}.contact-intro{position:static}.contact-section{padding-top:100px;padding-bottom:105px}}
+@media(max-width:520px){.contact-fields{grid-template-columns:1fr}.contact-wide{grid-column:auto}.contact-form{padding:24px 20px;border-radius:20px}.contact-form-bottom{align-items:stretch;flex-direction:column}.contact-form-bottom button{justify-content:space-between}.contact-form-bottom p{max-width:none}}
+
 @media(max-width:800px){
 .header{height:68px;padding:0 23px}.nav{gap:17px}.nav a:not(.nav-cta){display:none}
 .hero{min-height:760px;height:94svh;padding:110px 25px 90px}.hero h1{font-size:clamp(57px,12vw,88px)}.hero-glow{width:540px;height:540px;right:-260px}.hero-orbit{width:100vw;right:-35%;opacity:.7}.hero-side{right:3%;font-size:100px;opacity:.55}.hero-desc{font-size:14px}.scroll-cue{left:25px;bottom:25px}.hero-index{right:25px;bottom:31px}
@@ -154,7 +183,7 @@ button{font:inherit}
 <header class="header" id="header">
 <a class="brand" href="#top"><i class="brand-mark"></i>TEND<small>GROUP</small></a>
 <nav class="nav" aria-label="주 메뉴">
-<a href="#about">ABOUT</a><a href="#principles">PRINCIPLES</a><a href="#services">SERVICES</a><a href="#vision">VISION</a>
+<a href="#about">ABOUT</a><a href="#principles">PRINCIPLES</a><a href="#services">SERVICES</a><a href="#vision">VISION</a><a href="#contact">CONTACT</a>
 <a class="nav-cta" href="https://tend.tendsite.shop/" target="_blank" rel="noopener">TEND 바로가기 ↗</a>
 </nav>
 </header>
@@ -235,11 +264,38 @@ button{font:inherit}
 <section class="section closing">
 <div class="reveal"><div class="section-kicker">LET'S MAKE IT BETTER</div><h2>Ideas become<br><span>experience.</span></h2><p>생각을 현실로 연결하는 일.<br>TEND GROUP의 다음 이야기를 기대해 주세요.</p><a class="btn btn-primary" href="https://tend.tendsite.shop/" target="_blank" rel="noopener">TEND 이용하기 <span class="btn-arrow">↗</span></a></div>
 </section>
+
+<section class="section contact-section" id="contact">
+  <div class="contact-grid">
+    <div class="contact-intro reveal">
+      <div class="section-kicker">06 / CONTACT</div>
+      <h2>함께할 이야기가<br>있나요?</h2>
+      <p class="section-lead">TEND GROUP에 전하고 싶은 의견이나 제안이 있다면 문의를 남겨 주세요. 내용을 확인한 뒤 입력하신 이메일로 답변드릴게요.</p>
+      <div class="contact-meta"><span>GENERAL INQUIRY</span><span>PARTNERSHIP</span><span>SERVICE SUPPORT</span></div>
+    </div>
+    <form class="contact-form reveal reveal-delay-1" id="group-contact-form">
+      <div class="contact-form-head"><span>CONTACT FORM</span><strong>문의 보내기</strong><p>필수 항목을 입력해 주세요.</p></div>
+      <div class="contact-fields">
+        <label>이름<input name="sender_name" type="text" maxlength="60" autocomplete="name" placeholder="이름을 입력해 주세요." required></label>
+        <label>이메일<input name="sender_email" type="email" maxlength="254" autocomplete="email" placeholder="답변받을 이메일" required></label>
+        <label class="contact-wide">문의 유형<select name="category" required><option value="general">일반 문의</option><option value="service">서비스 문의</option><option value="partnership">제휴 및 협업</option><option value="other">기타</option></select></label>
+        <label class="contact-wide">제목<input name="subject" type="text" maxlength="120" placeholder="문의 제목을 입력해 주세요." required></label>
+        <label class="contact-wide">문의 내용<textarea name="message" rows="6" maxlength="5000" placeholder="문의하실 내용을 자세히 적어 주세요." required></textarea></label>
+      </div>
+      <div class="contact-honey" aria-hidden="true"><label>Website<input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
+      <div class="contact-form-bottom"><p id="group-contact-feedback" role="status" aria-live="polite">접수된 문의는 TEND 관리자 대시보드에서 확인합니다.</p><button class="btn btn-primary" type="submit" id="group-contact-submit">문의 보내기 <span class="btn-arrow">↗</span></button></div>
+      <div class="contact-privacy">입력한 정보는 문의 확인 및 답변 목적으로만 사용됩니다.</div>
+    </form>
+  </div>
+</section>
 </main>
 <footer class="footer">
 <div class="footer-top"><a class="brand" href="#top"><i class="brand-mark"></i>TEND<small>GROUP</small></a><div class="footer-note">Ideas into Experience.<br>Building thoughtful digital services.</div></div>
 <div class="footer-bottom"><span>© 2026 TEND GROUP. ALL RIGHTS RESERVED.</span><span>INDEPENDENT DIGITAL GROUP</span></div>
 </footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://tend.tendsite.shop/config.js?v=20261203-group-contact"></script>
+<script src="./contact.js?v=20261203-1"></script>
 <script>
 const header=document.getElementById('header');
 const progress=document.getElementById('progressBar');

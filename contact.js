@@ -37,13 +37,21 @@
       return;
     }
     submit.disabled = true;
-    submit.innerHTML = '접수 중…';
+    submit.innerHTML = "접수 중…";
     say("문의 내용을 전송하고 있어요.");
     try {
-      const { error } = await client.from("group_inquiries").insert(payload);
+      const { data, error } = await client.from("group_inquiries").insert(payload).select("id").single();
       if (error) throw error;
+      const { error: emailError, data: emailResult } = await client.functions.invoke("group-inquiry-email", {
+        body: { action: "receipt", inquiry_id: data.id }
+      });
       form.reset();
-      say("문의가 접수됐어요. 내용을 확인한 뒤 답변드릴게요.");
+      if (emailError || emailResult?.error) {
+        console.error("TEND GROUP receipt email failed:", emailError || emailResult?.error);
+        say("문의는 정상적으로 접수됐어요. 다만 접수 확인 이메일 발송에 실패했어요. 답변은 입력하신 이메일로 보내드릴게요.", true);
+      } else {
+        say("문의가 접수됐어요. 입력하신 이메일로 접수 확인 메일을 보냈어요.");
+      }
     } catch (error) {
       console.error("TEND GROUP inquiry submission failed:", error);
       say("문의 접수에 실패했어요. 잠시 후 다시 시도해 주세요.", true);

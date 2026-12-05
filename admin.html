@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10131b">
+<meta name="robots" content="noindex,nofollow">
+<title>관리자 센터 · TEND GROUP</title>
+<link rel="icon" type="image/png" href="./TGP_20261203_224717_0002.png">
+<link rel="stylesheet" href="./admin.css?v=20261205-admin-01">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://tend.tendsite.shop/config.js?v=20261205-group-admin"></script>
+</head>
+<body>
+<div id="auth-gate" class="auth-gate">
+  <div class="auth-card">
+    <div class="auth-mark">TG<span>.</span></div>
+    <div class="eyebrow">TEND GROUP · CONTROL CENTER</div>
+    <h1>관리자 센터</h1>
+    <p>등록된 관리자 계정으로 로그인해 주세요.</p>
+    <button id="admin-login" class="primary-button" type="button">Discord로 로그인 <span>↗</span></button>
+    <a href="./index.html">TEND GROUP 메인으로</a>
+    <p id="auth-error" class="error-text" role="status"></p>
+  </div>
+</div>
+<div id="admin-app" class="admin-app" hidden>
+  <aside class="sidebar">
+    <a class="side-brand" href="./index.html"><span class="brand-mark">TG</span><span>TEND <small>GROUP</small></span></a>
+    <div class="side-label">CONTROL</div>
+    <button class="side-link active" data-section="tend" type="button"><span>01</span>TEND 관리</button>
+    <button class="side-link" data-section="modu" id="modu-nav" type="button"><span>02</span>MODU 관리</button>
+    <div class="side-bottom">
+      <div class="user-chip"><div id="admin-avatar" class="avatar">T</div><div><strong id="admin-name">관리자</strong><small id="admin-id"></small></div></div>
+      <button id="admin-logout" class="logout-button" type="button">로그아웃</button>
+      <a class="back-link" href="./index.html">← 그룹 메인으로</a>
+    </div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><div><div class="eyebrow">TEND GROUP / ADMINISTRATION</div><h1 id="page-title">TEND 관리</h1></div><span id="admin-role" class="role-pill">최고관리자</span></header>
+
+    <section class="admin-section active" data-panel="tend">
+      <div class="section-intro"><div><h2>TEND 서비스 운영</h2><p>서버 연결, 기존 이용 기록, 실험실과 운영 도구를 관리합니다. 문의 기능은 이곳에 포함되지 않습니다.</p></div><button id="tend-refresh" class="secondary-button" type="button">새로고침</button></div>
+      <div class="stat-grid">
+        <article class="stat-card"><span>등록된 서버</span><strong id="server-total">—</strong></article>
+        <article class="stat-card"><span>봇 연결됨</span><strong id="server-connected">—</strong></article>
+        <article class="stat-card"><span>관리 가능</span><strong id="server-available">—</strong></article>
+        <article class="stat-card"><span>기존 요청</span><strong id="request-total">—</strong></article>
+        <article class="stat-card"><span>처리 대기</span><strong id="request-pending">—</strong></article>
+      </div>
+
+      <section class="panel">
+        <div class="panel-head"><div><h3>전체 관리 서버</h3><p>봇 연결 및 관리 중지 상태를 확인합니다.</p></div><input id="server-search" class="control search-control" type="search" placeholder="서버 이름 또는 ID 검색"></div>
+        <div class="table-scroll"><table><thead><tr><th>서버</th><th>소유자 ID</th><th>봇 상태</th><th>관리 상태</th><th>최근 응답</th><th>조작</th></tr></thead><tbody id="server-rows"><tr><td colspan="6" class="empty">서버 목록을 불러오는 중…</td></tr></tbody></table></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head"><div><h3>기존 이용 요청</h3><p>과거 신청 내역을 보존하며 승인 및 거절 기록을 관리합니다.</p></div><span id="request-count" class="count-pill">불러오는 중</span></div>
+        <div class="table-scroll"><table><thead><tr><th>신청일</th><th>서버</th><th>기간</th><th>사용자 ID</th><th>상태</th><th>거절 사유</th><th>만료</th><th>처리</th></tr></thead><tbody id="request-rows"><tr><td colspan="8" class="empty">요청을 불러오는 중…</td></tr></tbody></table></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head"><div><h3>실험실 인원</h3><p>실험실 메뉴에 접근할 수 있는 멤버를 지정합니다.</p></div><span id="experiment-count" class="count-pill">확인 중</span></div>
+        <input id="experiment-search" class="control search-control" type="search" placeholder="이름 또는 Discord ID 검색">
+        <div id="experiment-list" class="member-list"><div class="empty">멤버 목록을 불러오는 중…</div></div>
+      </section>
+
+      <section id="deputy-application-admin" class="panel">
+        <div class="panel-head"><div><h3>부대표 지원 관리</h3><p>1회용 지원 링크를 발급하고 접수된 지원서를 확인합니다.</p></div><span id="deputy-application-count" class="count-pill">불러오는 중</span></div>
+        <div class="button-row"><button class="primary-button compact" id="deputy-create-link" type="button">지원 설문 링크 생성</button><button class="secondary-button" id="deputy-application-refresh" type="button">새로고침</button></div>
+        <div id="deputy-active-link" class="active-link-box"></div>
+        <div id="deputy-application-list" class="member-list"><div class="empty">지원 내역을 불러오는 중…</div></div>
+      </section>
+
+      <section id="blocks-beta-admin" class="panel hidden">
+        <div class="panel-head"><div><h3>TEND BLOCKS 베타테스터</h3><p>베타 신청을 검토하고 승인된 계정의 권한을 관리합니다.</p></div><span class="count-pill">최고관리자 전용</span></div>
+        <div class="stat-grid compact-grid"><article class="stat-card"><span>전체 신청</span><strong id="blocks-admin-count">—</strong></article><article class="stat-card"><span>검토 대기</span><strong id="blocks-admin-pending">—</strong></article><article class="stat-card"><span>활성 테스터</span><strong id="blocks-admin-active">—</strong></article></div>
+        <div class="button-row"><select id="blocks-admin-filter" class="control"><option value="pending">검토 대기</option><option value="all">전체 신청</option><option value="approved">승인</option><option value="rejected">거절</option></select><button id="blocks-admin-refresh" class="secondary-button" type="button">새로고침</button></div>
+        <div id="blocks-admin-list" class="member-list"><div class="empty">베타 신청을 불러오는 중…</div></div>
+        <h4 class="subheading">승인된 베타테스터</h4><div id="blocks-admin-testers" class="member-list"><div class="empty">테스터 목록을 불러오는 중…</div></div>
+      </section>
+
+      <section id="tend-maintenance-panel" class="panel hidden">
+        <div class="panel-head"><div><h3>TEND 서버 점검</h3><p>서비스 점검 모드와 사이트·봇 연결 상태를 관리합니다.</p></div><span id="tend-maintenance-state" class="count-pill">상태 확인 중</span></div>
+        <div class="stat-grid compact-grid"><article class="stat-card"><span>점검 모드</span><strong id="tend-maintenance-state-copy">확인 중</strong></article><article class="stat-card"><span>진단 결과</span><strong id="tend-status">확인 전</strong></article></div>
+        <label class="field-label" for="tend-maintenance-message">점검 안내 문구</label><textarea id="tend-maintenance-message" class="control textarea-control" rows="3" maxlength="300" placeholder="사용자에게 표시할 점검 안내를 입력해 주세요."></textarea>
+        <div class="button-row"><button id="tend-maintenance-start" class="primary-button compact" type="button">점검 모드 시작</button><button id="tend-maintenance-stop" class="secondary-button" type="button">점검 모드 종료</button><button id="tend-run-check" class="secondary-button" type="button">서버 상태 점검</button></div>
+        <h4 class="subheading">점검 항목</h4><div id="tend-check-list" class="member-list"><div class="empty">점검 결과를 불러오는 중…</div></div>
+        <h4 class="subheading">시스템 기록</h4><div id="tend-log-list" class="member-list"><div class="empty">로그를 불러오는 중…</div></div>
+      </section>
+    </section>
+
+    <section class="admin-section" data-panel="modu">
+      <div class="section-intro"><div><h2>MODU 자료 관리</h2><p>Roblox 개발 자료를 등록하고 파일과 썸네일을 업로드합니다. 이 메뉴는 지정된 MODU 오너만 사용할 수 있습니다.</p></div><button id="modu-refresh" class="secondary-button" type="button">새로고침</button></div>
+      <div class="stat-grid"><article class="stat-card"><span>전체 자료</span><strong id="modu-total">—</strong></article><article class="stat-card"><span>공개 자료</span><strong id="modu-published">—</strong></article><article class="stat-card"><span>누적 다운로드</span><strong id="modu-downloads">—</strong></article></div>
+      <section class="panel">
+        <div class="panel-head"><div><h3 id="resource-form-title">새 자료 등록</h3><p>파일과 상품 이미지를 등록한 뒤 공개 여부를 설정할 수 있습니다.</p></div><span class="count-pill">최대 파일 50MB</span></div>
+        <form id="resource-form">
+          <div class="form-grid">
+            <label class="field-label">자료 이름<input id="resource-title" class="control" maxlength="100" required placeholder="예: 관리자 명령어 시스템"></label>
+            <label class="field-label">카테고리<select id="resource-category" class="control" required><option value="system">시스템</option><option value="model">모델</option><option value="script">스크립트</option><option value="other">기타</option></select></label>
+            <label class="field-label">버전<input id="resource-version" class="control" maxlength="30" value="1.0.0" required></label>
+            <label class="field-label">짧은 소개<input id="resource-summary" class="control" maxlength="180" placeholder="자료 목록에 표시될 소개"></label>
+            <label class="field-label full-field">상세 설명<textarea id="resource-description" class="control textarea-control" rows="4" placeholder="자료의 기능과 사용 방법을 적어 주세요."></textarea></label>
+            <label class="field-label">자료 파일<input id="resource-file" class="control file-control" type="file" accept=".zip,.rbxm,.rbxmx,.rbxl,.rbxlx,.lua,.txt,.json,.model" ></label>
+            <label class="field-label">자료 이미지<input id="resource-image" class="control file-control" type="file" accept="image/png,image/jpeg,image/webp,image/gif"></label>
+          </div>
+          <div id="resource-file-current" class="file-current">파일을 선택하지 않으면 기존 파일이 유지됩니다.</div>
+          <div id="resource-image-preview" class="image-preview"><span>이미지 미리보기</span></div>
+          <label class="publish-toggle"><input id="resource-published" type="checkbox" checked><span><b>자료 공개</b><small>공개하면 MODU 자료 목록에 표시됩니다.</small></span></label>
+          <div class="button-row"><button id="resource-submit" class="primary-button compact" type="submit">자료 등록</button><button id="resource-cancel-edit" class="secondary-button" type="button" hidden>수정 취소</button></div>
+        </form>
+      </section>
+      <section class="panel">
+        <div class="panel-head"><div><h3>등록된 자료</h3><p>등록한 자료를 수정하거나 공개 상태를 변경할 수 있습니다.</p></div><span id="resource-count" class="count-pill">불러오는 중</span></div>
+        <div id="resource-list" class="resource-list"><div class="empty">MODU 자료를 불러오는 중…</div></div>
+      </section>
+    </section>
+  </main>
+</div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="./admin.js?v=20261205-admin-01"></script>
+</body>
+</html>

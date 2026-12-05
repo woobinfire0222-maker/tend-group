@@ -79,6 +79,28 @@ button{font:inherit}
 .principle p{font-size:13px;line-height:1.9;color:#7b8493;margin:2px 0 0;max-width:420px;word-break:keep-all}
 .service{background:#10131b;color:#fff;overflow:hidden}
 .service:before{content:"";position:absolute;width:780px;height:780px;border-radius:50%;right:-350px;top:5%;background:radial-gradient(circle,rgba(56,109,244,.24),transparent 68%);pointer-events:none}
+.modu-feature{margin-top:24px;background:linear-gradient(120deg,#211b35,#1b1830 58%,#261d43);border-color:rgba(169,148,255,.22)}
+.modu-feature:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 78% 50%,rgba(118,85,217,.12),transparent 43%);pointer-events:none}
+.modu-feature .service-label{color:#b6a5ff}
+.modu-feature .service-copy h3{color:#fff}
+.modu-art-glow{position:absolute;width:440px;height:440px;border-radius:50%;background:radial-gradient(circle,rgba(133,101,238,.4),rgba(118,85,217,.08) 48%,transparent 72%);filter:blur(8px)}
+.modu-library{position:relative;width:min(84%,440px);padding:22px;border:1px solid rgba(211,199,255,.3);border-radius:20px;background:linear-gradient(145deg,rgba(255,255,255,.16),rgba(255,255,255,.055));backdrop-filter:blur(20px);box-shadow:0 35px 90px rgba(0,0,0,.34);transform:rotateY(12deg) rotateX(4deg);animation:float 6.5s ease-in-out infinite}
+.modu-library-top{display:flex;align-items:center;gap:10px;border-bottom:1px solid rgba(255,255,255,.16);padding-bottom:15px}
+.modu-mark{width:27px;height:27px;border-radius:8px;display:grid;place-items:center;background:#7655d9;color:#fff;font-size:16px;font-weight:900}
+.modu-library-title{font-size:9px;letter-spacing:.14em;color:#d8d0f5;font-weight:800}
+.modu-library-status{width:7px;height:7px;border-radius:50%;background:#a994ff;margin-left:auto;box-shadow:0 0 14px #a994ff}
+.modu-library-heading{padding:25px 4px 20px;display:grid;gap:8px}
+.modu-library-heading small{font-size:8px;letter-spacing:.16em;color:#b6a5ff;font-weight:900}
+.modu-library-heading strong{font-size:clamp(22px,3vw,31px);line-height:1.25;letter-spacing:-.07em;color:#fff}
+.modu-library-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.modu-resource-card{min-height:94px;padding:13px 10px;border-radius:11px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.12);display:flex;flex-direction:column;gap:5px}
+.modu-resource-card i{font-style:normal;color:#c6b8ff;font-size:19px;font-weight:800}
+.modu-resource-card span{font-size:11px;color:#fff;font-weight:800}
+.modu-resource-card small{font-size:7px;letter-spacing:.1em;color:#a9a1bf}
+.modu-library-bottom{display:flex;align-items:center;justify-content:space-between;margin-top:17px;color:#b8b0d0;font-size:7px;letter-spacing:.13em;font-weight:800}
+.modu-library-bottom b{color:#d2c5ff;font-size:9px}
+@media(max-width:520px){.modu-library{width:88%;padding:16px}.modu-library-heading{padding:20px 3px 16px}.modu-resource-card{min-height:82px;padding:10px 8px}}
+
 .service .section-kicker{color:#8eacff}
 .service .section-lead{color:#a2aaba}
 .service-head{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:end;gap:50px;margin-bottom:70px}
@@ -219,7 +241,7 @@ button{font:inherit}
 <section class="section service" id="services">
 <div class="service-head">
 <div class="reveal"><div class="section-kicker">03 / OUR SERVICE</div><h2>생각을 서비스로,<br>경험을 더 나은 방향으로.</h2></div>
-<p class="section-lead reveal reveal-delay-1">TEND GROUP의 첫 번째 서비스, TEND.<br>디스코드 서버 운영에 필요한 관리 경험을 더 간결하고 편리하게 만드는 데 집중합니다.</p>
+<p class="section-lead reveal reveal-delay-1">TEND GROUP은 서로 다른 필요에 맞춘 디지털 서비스를 만듭니다.<br>TEND와 MODU를 통해 더 편리한 온라인 경험을 제공합니다.</p>
 </div>
 <div class="service-feature reveal">
 <div class="service-copy">
@@ -234,6 +256,28 @@ button{font:inherit}
 <div class="dashboard">
 <div class="dash-top"><span class="dash-brand">TEND</span><span class="dash-pills"><i></i><i></i><i></i></span></div>
 <div class="dash-content"><div class="dash-menu"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="dash-main"><div class="dash-card"><small>SERVER OVERVIEW</small><strong>관리 현황</strong></div><div class="dash-row"><div class="dash-card"><small>STATUS</small><strong>ACTIVE</strong></div><div class="dash-card"><small>TOOLS</small><strong>READY</strong></div></div><div class="dash-card"><small>ACTIVITY</small><div class="dash-bars"><i style="height:32%"></i><i style="height:52%"></i><i style="height:42%"></i><i style="height:78%"></i><i style="height:60%"></i><i style="height:94%"></i><i style="height:70%"></i><i style="height:100%"></i></div></div></div></div>
+</div>
+</div>
+</div>
+<div class="service-feature modu-feature reveal">
+<div class="service-copy">
+<span class="service-label">02 / ROBLOX CREATOR RESOURCE LIBRARY</span>
+<h3>MODU<span style="color:#a994ff">.</span></h3>
+<p>Roblox 게임을 만드는 제작자를 위한 무료 자료 라이브러리입니다. 시스템, 모델, 스크립트 등 개발에 활용할 수 있는 자료를 한곳에서 찾아보고, 필요한 자료를 자유롭게 이용할 수 있습니다.</p>
+<div class="service-tags"><span>무료 자료</span><span>시스템</span><span>모델</span><span>스크립트</span></div>
+<a class="service-link" href="https://modu.tendsite.shop/" target="_blank" rel="noopener">MODU 라이브러리 둘러보기 <span>↗</span></a>
+</div>
+<div class="service-art modu-art" aria-hidden="true">
+<div class="modu-art-glow"></div>
+<div class="modu-library">
+<div class="modu-library-top"><span class="modu-mark">m.</span><span class="modu-library-title">RESOURCE LIBRARY</span><span class="modu-library-status"></span></div>
+<div class="modu-library-heading"><small>ROBLOX CREATOR</small><strong>필요한 자료를<br>모두 한곳에.</strong></div>
+<div class="modu-library-grid">
+<div class="modu-resource-card"><i>⌘</i><span>시스템</span><small>SYSTEMS</small></div>
+<div class="modu-resource-card"><i>◇</i><span>모델</span><small>MODELS</small></div>
+<div class="modu-resource-card"><i>&lt;/&gt;</i><span>스크립트</span><small>SCRIPTS</small></div>
+</div>
+<div class="modu-library-bottom"><span>MODU RESOURCE LIBRARY</span><b>FREE</b></div>
 </div>
 </div>
 </div>

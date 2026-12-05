@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex,nofollow">
 <title>관리자 센터 · TEND GROUP</title>
 <link rel="icon" type="image/png" href="./TGP_20261203_224717_0002.png">
-<link rel="stylesheet" href="./admin.css?v=20261205-admin-01">
+<link rel="stylesheet" href="./admin.css?v=20261205-gallery-01">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://tend.tendsite.shop/config.js?v=20261205-group-admin"></script>
 </head>
@@ -102,10 +102,10 @@
             <label class="field-label">짧은 소개<input id="resource-summary" class="control" maxlength="180" placeholder="자료 목록에 표시될 소개"></label>
             <label class="field-label full-field">상세 설명<textarea id="resource-description" class="control textarea-control" rows="4" placeholder="자료의 기능과 사용 방법을 적어 주세요."></textarea></label>
             <label class="field-label">자료 파일<input id="resource-file" class="control file-control" type="file" accept=".zip,.rbxm,.rbxmx,.rbxl,.rbxlx,.lua,.txt,.json,.model" ></label>
-            <label class="field-label">자료 이미지<input id="resource-image" class="control file-control" type="file" accept="image/png,image/jpeg,image/webp,image/gif"></label>
+            <label class="field-label">자료 이미지 여러 장 선택 가능<input id="resource-image" class="control file-control" type="file" accept="image/png,image/jpeg,image/webp,image/gif" multiple></label>
           </div>
           <div id="resource-file-current" class="file-current">파일을 선택하지 않으면 기존 파일이 유지됩니다.</div>
-          <div id="resource-image-preview" class="image-preview"><span>이미지 미리보기</span></div>
+          <div id="resource-image-preview" class="image-preview image-gallery-preview"><span>이미지 미리보기</span></div>
           <label class="publish-toggle"><input id="resource-published" type="checkbox" checked><span><b>자료 공개</b><small>공개하면 MODU 자료 목록에 표시됩니다.</small></span></label>
           <div class="button-row"><button id="resource-submit" class="primary-button compact" type="submit">자료 등록</button><button id="resource-cancel-edit" class="secondary-button" type="button" hidden>수정 취소</button></div>
         </form>
@@ -118,6 +118,6 @@
   </main>
 </div>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
-<script src="./admin.js?v=20261205-admin-03"></script>
+<script src="./admin.js?v=20261205-gallery-01"></script>
 </body>
 </html>

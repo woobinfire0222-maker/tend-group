@@ -37,9 +37,10 @@ function renderHongbonetReports(){
  const host=$("#hongbonet-report-list");if(!host)return;
  if(!hongbonetReports.length){host.innerHTML='<div class="empty">접수된 서버 신고가 없습니다.</div>';return}
  const statusLabel={open:"미처리",resolved:"처리 완료",dismissed:"기각"};
- host.innerHTML=hongbonetReports.map(r=>'<article class="hongbonet-report-row"><div class="hongbonet-report-main"><div class="hongbonet-report-top"><strong>'+escapeHtml(r.server_name)+'</strong><span class="badge '+(r.status==="open"?"amber":r.status==="resolved"?"green":"")+'">'+escapeHtml(statusLabel[r.status]||r.status)+'</span></div><div class="hongbonet-report-meta">'+escapeHtml(r.reason)+' · 신고자 '+escapeHtml(r.reporter_user_id)+' · '+escapeHtml(new Date(r.created_at).toLocaleString("ko-KR"))+'</div><p>'+escapeHtml(r.details||"상세 내용 없음")+'</p><small>Discord 서버 ID · '+escapeHtml(r.discord_guild_id)+'</small></div><div class="hongbonet-report-actions">'+(r.status==="open"?'<button class="secondary-button" data-hongbonet-report-resolve="'+r.id+'">처리 완료</button><button class="secondary-button" data-hongbonet-report-dismiss="'+r.id+'">신고 기각</button>':'')+(r.server_id?'<button class="danger-button" data-hongbonet-server-delete="'+r.id+'">서버 삭제</button>':'<span class="badge">서버 삭제됨</span>')+'</div></article>').join("");
+ host.innerHTML=hongbonetReports.map(r=>'<article class="hongbonet-report-row"><div class="hongbonet-report-main"><div class="hongbonet-report-top"><strong>'+escapeHtml(r.server_name)+'</strong><span class="badge '+(r.status==="open"?"amber":r.status==="resolved"?"green":"")+'">'+escapeHtml(statusLabel[r.status]||r.status)+'</span></div><div class="hongbonet-report-meta">'+escapeHtml(r.reason)+' · 신고자 '+escapeHtml(r.reporter_user_id)+' · '+escapeHtml(new Date(r.created_at).toLocaleString("ko-KR"))+'</div><p>'+escapeHtml(r.details||"상세 내용 없음")+'</p><small>Discord 서버 ID · '+escapeHtml(r.discord_guild_id)+'</small></div><div class="hongbonet-report-actions">'+(r.status==="open"?'<button class="secondary-button" data-hongbonet-report-resolve="'+r.id+'">처리 완료</button><button class="secondary-button" data-hongbonet-report-dismiss="'+r.id+'">신고 기각</button>':'')+(r.server_id?'<button class="secondary-button" data-hongbonet-server-hide="'+r.id+'">공개 중단</button><button class="danger-button" data-hongbonet-server-delete="'+r.id+'">서버 삭제</button>':'<span class="badge">서버 삭제됨</span>')+'</div></article>').join("");
  host.querySelectorAll("[data-hongbonet-report-resolve]").forEach(b=>b.addEventListener("click",()=>updateHongbonetReport(b.dataset.hongbonetReportResolve,"resolved")));
  host.querySelectorAll("[data-hongbonet-report-dismiss]").forEach(b=>b.addEventListener("click",()=>updateHongbonetReport(b.dataset.hongbonetReportDismiss,"dismissed")));
+ host.querySelectorAll("[data-hongbonet-server-hide]").forEach(b=>b.addEventListener("click",()=>hideHongbonetServerFromReport(b.dataset.hongbonetServerHide)));
  host.querySelectorAll("[data-hongbonet-server-delete]").forEach(b=>b.addEventListener("click",()=>deleteHongbonetServerFromReport(b.dataset.hongbonetServerDelete)));
 }
 async function updateHongbonetReport(id,status){
@@ -47,6 +48,18 @@ async function updateHongbonetReport(id,status){
  const {error}=await sb.from("hongbonet_server_reports").update({status,handled_by:user.id,handled_at:new Date().toISOString()}).eq("id",id);
  if(error){console.error(error);toast("신고 상태를 변경하지 못했어요: "+error.message);return}
  toast(status==="resolved"?"신고를 처리 완료했어요.":"신고를 기각했어요.");await loadHongbonetReports();
+}
+
+async function hideHongbonetServerFromReport(id){
+ const report=hongbonetReports.find(x=>x.id===id);if(!report?.server_id)return;
+ if(!confirm('"'+report.server_name+'" 서버를 홍보넷 공개 목록에서 내릴까요?'))return;
+ const {data,error}=await sb.from("hongbonet_servers").update({status:"suspended",is_public:false,review_note:"신고 접수에 따른 운영팀 조치",reviewed_by:user.id,reviewed_at:new Date().toISOString(),updated_at:new Date().toISOString()}).eq("id",report.server_id).select("id").maybeSingle();
+ if(error){console.error(error);toast("서버 공개를 중단하지 못했어요: "+error.message);return}
+ if(!data){toast("서버를 찾을 수 없거나 조치 권한이 없어요.");return}
+ const update=await sb.from("hongbonet_server_reports").update({status:"resolved",handled_by:user.id,handled_at:new Date().toISOString()}).eq("id",id);
+ if(update.error){console.error(update.error);toast("서버는 비공개 처리했지만 신고 상태 저장에 실패했어요.");}
+ else toast("홍보넷 목록에서 서버를 내렸어요.");
+ await loadHongbonetReports();
 }
 async function deleteHongbonetServerFromReport(id){
  const report=hongbonetReports.find(x=>x.id===id);if(!report?.server_id)return;

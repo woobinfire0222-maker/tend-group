@@ -196,6 +196,44 @@ button{font:inherit}
 .brand{font-size:19px}.brand-logo{width:27px;height:27px}.nav{gap:0}.nav-cta{padding:10px 13px;font-size:10px}.hero{min-height:710px}.hero h1{font-size:clamp(51px,13vw,68px)}.hero-actions{gap:17px;flex-wrap:wrap}.btn{padding:15px 18px 15px 21px;font-size:12px}.text-link{font-size:11px}.section{padding:84px 22px}.section h2{font-size:39px}.section-lead{font-size:14px}.principle{padding:27px 0;grid-template-columns:35px 1fr}.principle h3{font-size:22px}.principle p{font-size:12px}.service-copy{padding:33px 24px;min-height:370px}.service-copy h3{font-size:51px}.service-art{min-height:285px}.dashboard{width:88%;padding:14px}.dash-content{grid-template-columns:52px 1fr}.platform-grid{grid-template-columns:1fr}.platform-item{min-height:unset;padding:25px}.platform-icon{margin-bottom:22px}.outlook-quote{font-size:31px}.closing h2{font-size:53px}.footer{padding:35px 23px 23px}.footer-top{display:block;padding-bottom:30px}.footer-note{text-align:left;margin-top:25px}.footer-bottom{font-size:8px;gap:15px;flex-wrap:wrap}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+
+/* Small visual refinement — preserve the existing TEND GROUP layout */
+:root{
+ --blue:#007AFF;--blue2:#409cff;
+ --ease:cubic-bezier(.2,.8,.2,1);
+ --spring:cubic-bezier(.22,1.25,.36,1);
+}
+.header{height:72px;background:rgba(247,248,251,.72);backdrop-filter:saturate(180%) blur(22px);-webkit-backdrop-filter:saturate(180%) blur(22px);transition:background .4s var(--ease),border-color .4s var(--ease)}
+.header.scrolled{background:rgba(247,248,251,.86)}
+.nav-cta{background:#007AFF!important;transition:transform .5s var(--spring),background .3s,box-shadow .35s}
+.nav-cta:hover{background:#006be6!important;transform:translateY(-2px)}
+.btn,.platform-item,.theme-toggle{transition-timing-function:var(--spring)}
+.btn:active,.platform-item:active{transform:scale(.985)}
+.theme-toggle{width:32px;height:32px;display:inline-grid;place-items:center;border:1px solid rgba(60,60,67,.16);border-radius:50%;background:rgba(255,255,255,.65);color:var(--ink);font-size:15px;cursor:pointer;backdrop-filter:blur(14px);transition:transform .55s var(--spring),background .35s,border-color .35s,color .35s}
+.theme-toggle:hover{transform:rotate(18deg) scale(1.08)}
+.theme-toggle:active{transform:scale(.9)}
+body{transition:background .45s var(--ease),color .45s var(--ease)}
+@media(max-width:760px){.theme-toggle{width:30px;height:30px}.nav{gap:13px}}
+/* Dark mode changes surfaces only; content and layout remain untouched */
+html[data-theme="dark"]{color-scheme:dark}
+html[data-theme="dark"] body{--ink:#f5f5f7;--muted:#a1a1a6;--line:rgba(255,255,255,.13);--paper:#000;--white:#111; background:#000;color:#f5f5f7}
+html[data-theme="dark"] .header,html[data-theme="dark"] .header.scrolled{background:rgba(0,0,0,.72);border-color:rgba(255,255,255,.12)}
+html[data-theme="dark"] .nav{color:#b5b5ba}
+html[data-theme="dark"] .nav-cta{color:#fff!important}
+html[data-theme="dark"] .theme-toggle{background:rgba(35,35,38,.78);border-color:rgba(255,255,255,.16);color:#f5f5f7}
+html[data-theme="dark"] .hero,html[data-theme="dark"] .intro,html[data-theme="dark"] .principles,html[data-theme="dark"] .platform,html[data-theme="dark"] .closing{background:#000;color:#f5f5f7}
+html[data-theme="dark"] .hero-desc,html[data-theme="dark"] .section-lead,html[data-theme="dark"] .intro-aside,html[data-theme="dark"] .principle p,html[data-theme="dark"] .platform-item p{color:#a1a1a6}
+html[data-theme="dark"] .principle-list,html[data-theme="dark"] .principle,html[data-theme="dark"] .statement{border-color:rgba(255,255,255,.14)}
+html[data-theme="dark"] .platform-item{background:#111;border-color:rgba(255,255,255,.13);color:#f5f5f7}
+html[data-theme="dark"] .platform-item:hover{border-color:rgba(0,122,255,.65);box-shadow:0 18px 42px rgba(0,0,0,.35)}
+html[data-theme="dark"] .outlook{background:#101014;color:#f5f5f7}
+html[data-theme="dark"] .outlook-note{color:#a1a1a6}
+html[data-theme="dark"] .footer{background:#000;border-color:rgba(255,255,255,.13);color:#f5f5f7}
+html[data-theme="dark"] .footer-note,html[data-theme="dark"] .footer-bottom{color:#8e8e93}
+html[data-theme="dark"] .progress{background:rgba(255,255,255,.08)}
+html[data-theme="dark"] .text-link{color:#c5c5ca}
+@media(prefers-reduced-motion:reduce){.theme-toggle,.btn,.nav-cta{transition:none!important}}
+
 </style>
 </head>
 <body>
@@ -374,6 +412,20 @@ button{font:inherit}
 <script src="https://tend.tendsite.shop/config.js?v=20261203-group-contact"></script>
 <script src="./contact.js?v=20261203-email2"></script>
 <script>
+
+const themeToggle=document.getElementById('themeToggle');
+const applyTheme=(theme)=>{
+ document.documentElement.dataset.theme=theme;
+ themeToggle.textContent=theme==='dark'?'☼':'◐';
+ themeToggle.setAttribute('aria-label',theme==='dark'?'라이트 모드 전환':'다크 모드 전환');
+ themeToggle.title=theme==='dark'?'라이트 모드 전환':'다크 모드 전환';
+ try{localStorage.setItem('tend-group-theme',theme)}catch(e){}
+};
+let savedTheme='light';
+try{savedTheme=localStorage.getItem('tend-group-theme')||'light'}catch(e){}
+applyTheme(savedTheme);
+themeToggle.addEventListener('click',()=>applyTheme(document.documentElement.dataset.theme==='dark'?'light':'dark'));
+
 const header=document.getElementById('header');
 const progress=document.getElementById('progressBar');
 const updateScroll=()=>{

@@ -243,6 +243,7 @@ html[data-theme="dark"] .text-link{color:#c5c5ca}
 <nav class="nav" aria-label="주 메뉴">
 <a href="#about">ABOUT</a><a href="#principles">PRINCIPLES</a><a href="#services">SERVICES</a><a href="#vision">VISION</a><a href="#contact">CONTACT</a>
 <a class="nav-cta" href="https://discord.gg/MrR8NQ8hF2" target="_blank" rel="noopener">공식 디스코드 ↗</a>
+<button class="theme-toggle" id="themeToggle" type="button" aria-label="다크 모드 전환" title="다크 모드 전환">◐</button>
 </nav>
 </header>
 <main id="top">
@@ -416,15 +417,17 @@ html[data-theme="dark"] .text-link{color:#c5c5ca}
 const themeToggle=document.getElementById('themeToggle');
 const applyTheme=(theme)=>{
  document.documentElement.dataset.theme=theme;
- themeToggle.textContent=theme==='dark'?'☼':'◐';
- themeToggle.setAttribute('aria-label',theme==='dark'?'라이트 모드 전환':'다크 모드 전환');
- themeToggle.title=theme==='dark'?'라이트 모드 전환':'다크 모드 전환';
+ if(themeToggle){
+  themeToggle.textContent=theme==='dark'?'☼':'◐';
+  themeToggle.setAttribute('aria-label',theme==='dark'?'라이트 모드 전환':'다크 모드 전환');
+  themeToggle.title=theme==='dark'?'라이트 모드 전환':'다크 모드 전환';
+ }
  try{localStorage.setItem('tend-group-theme',theme)}catch(e){}
 };
 let savedTheme='light';
 try{savedTheme=localStorage.getItem('tend-group-theme')||'light'}catch(e){}
 applyTheme(savedTheme);
-themeToggle.addEventListener('click',()=>applyTheme(document.documentElement.dataset.theme==='dark'?'light':'dark'));
+if(themeToggle)themeToggle.addEventListener('click',()=>applyTheme(document.documentElement.dataset.theme==='dark'?'light':'dark'));
 
 const header=document.getElementById('header');
 const progress=document.getElementById('progressBar');

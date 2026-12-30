@@ -166,6 +166,7 @@ $("forgot").addEventListener("click", () => {
   clearMessage("reset-notice");
 });
 $("reset-back").addEventListener("click", () => {
+  resetCodeSent = false;
   $("reset-view").classList.add("hidden");
   $("auth-view").classList.remove("hidden");
   clearMessage();

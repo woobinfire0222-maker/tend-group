@@ -53,6 +53,17 @@ h1{font-size:32px;line-height:1.25;font-weight:400;letter-spacing:-1.1px;margin:
         <div class="actions"><button type="button" class="secondary" id="switch-mode">계정 만들기</button><button class="primary" id="submit" type="submit">다음</button></div>
       </form>
     </div>
+    <div id="reset-view" class="hidden">
+      <h1>비밀번호 재설정</h1>
+      <p class="sub">가입한 이메일로 인증 코드를 보내드릴게요.</p>
+      <div class="notice" id="reset-notice" role="status"></div>
+      <form id="reset-form">
+        <div class="field"><label for="reset-email">이메일</label><input id="reset-email" type="email" autocomplete="email" placeholder="가입한 이메일 주소" required></div>
+        <div class="field hidden" id="reset-code-field"><label for="reset-code">인증 코드</label><input id="reset-code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="이메일로 받은 인증 코드"></div>
+        <div class="field hidden" id="reset-password-field"><label for="reset-password">새 비밀번호</label><input id="reset-password" type="password" autocomplete="new-password" minlength="8" placeholder="8자 이상" ></div>
+        <div class="actions"><button type="button" class="secondary" id="reset-back">로그인으로 돌아가기</button><button class="primary" id="reset-submit" type="submit">인증 코드 받기</button></div>
+      </form>
+    </div>
     <div id="account-view" class="hidden">
       <h1>내 계정</h1><p class="sub">TEND GROUP 계정 정보를 관리하세요.</p>
       <div class="notice" id="account-notice" role="status"></div>
@@ -140,13 +151,70 @@ $("auth-form").addEventListener("submit", async e => {
   finally { $("submit").disabled = false; $("submit").textContent = mode === "signup" ? (otpSent ? "인증하고 계정 만들기" : "인증 코드 받기") : "다음"; }
 });
 
-$("forgot").addEventListener("click", async () => {
+$("forgot").addEventListener("click", () => {
+  $("reset-email").value = $("email").value.trim();
+  $("auth-view").classList.add("hidden");
+  $("account-view").classList.add("hidden");
+  $("reset-view").classList.remove("hidden");
+  $("reset-code-field").classList.add("hidden");
+  $("reset-password-field").classList.add("hidden");
+  $("reset-code").required = false;
+  $("reset-password").required = false;
+  $("reset-code").value = "";
+  $("reset-password").value = "";
+  $("reset-submit").textContent = "인증 코드 받기";
+  clearMessage("reset-notice");
+});
+$("reset-back").addEventListener("click", () => {
+  $("reset-view").classList.add("hidden");
+  $("auth-view").classList.remove("hidden");
   clearMessage();
-  const email = $("email").value.trim();
-  if (!email) return message("비밀번호 재설정 링크를 받을 이메일을 먼저 입력해 주세요.");
-  const { error } = await supabase.auth.resetPasswordForEmail(email, { redirectTo: location.origin + location.pathname });
-  if (error) return message(friendlyError(error));
-  message("계정이 존재한다면 비밀번호 재설정 메일을 보냈어요.", true);
+});
+let resetCodeSent = false;
+$("reset-form").addEventListener("submit", async e => {
+  e.preventDefault();
+  const email = $("reset-email").value.trim();
+  const button = $("reset-submit");
+  button.disabled = true;
+  button.textContent = "처리 중…";
+  clearMessage("reset-notice");
+  try {
+    if (!resetCodeSent) {
+      const response = await fetch(SUPABASE_URL + "/functions/v1/tend-group-id-email", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "apikey": SUPABASE_KEY },
+        body: JSON.stringify({ action: "reset-send", email })
+      });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error || "인증 메일을 보내지 못했어요.");
+      resetCodeSent = true;
+      $("reset-code-field").classList.remove("hidden");
+      $("reset-password-field").classList.remove("hidden");
+      $("reset-code").required = true;
+      $("reset-password").required = true;
+      button.textContent = "비밀번호 변경";
+      message("계정이 존재한다면 인증 코드를 보냈어요. 메일을 확인해 주세요.", true, "reset-notice");
+    } else {
+      const { error: verifyError } = await supabase.auth.verifyOtp({
+        email, token: $("reset-code").value.trim(), type: "recovery"
+      });
+      if (verifyError) throw verifyError;
+      const { error: updateError } = await supabase.auth.updateUser({ password: $("reset-password").value });
+      if (updateError) throw updateError;
+      resetCodeSent = false;
+      $("reset-view").classList.add("hidden");
+      $("auth-view").classList.remove("hidden");
+      $("email").value = email;
+      $("password").value = "";
+      setMode("login");
+      message("비밀번호가 변경됐어요. 새 비밀번호로 로그인해 주세요.", true);
+    }
+  } catch (err) {
+    message(friendlyError(err), false, "reset-notice");
+  } finally {
+    button.disabled = false;
+    if (!$("reset-view").classList.contains("hidden")) button.textContent = resetCodeSent ? "비밀번호 변경" : "인증 코드 받기";
+  }
 });
 
 $("save-profile").addEventListener("click", async () => {

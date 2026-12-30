@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f7f8fb">
+<meta name="theme-color" content="#090b12">
 <meta name="robots" content="noindex,nofollow">
 <meta name="description" content="TEND GROUP — 더 나은 디지털 경험을 만드는 서비스를 기획하고 운영합니다.">
 <title>TEND GROUP — Ideas into Experience</title>
@@ -234,6 +234,175 @@ html[data-theme="dark"] .progress{background:rgba(255,255,255,.08)}
 html[data-theme="dark"] .text-link{color:#c5c5ca}
 @media(prefers-reduced-motion:reduce){.theme-toggle,.btn,.nav-cta{transition:none!important}}
 
+
+/* TEND GROUP — immersive motion system */
+:root{--blue:#4f79ff;--blue2:#8eacff;--ease:cubic-bezier(.2,.8,.2,1)}
+html{scroll-behavior:smooth;scroll-padding-top:95px}
+body{cursor:default}
+#group-stars{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;opacity:.42;mix-blend-mode:screen}
+.progress{height:3px;background:#ffffff0b}
+.progress i{background:linear-gradient(90deg,#6d8fff,#a9dfff,#fff);box-shadow:0 0 12px #7d9eff88;transition:width .08s linear}
+.header{transition:background .45s,border-color .45s,backdrop-filter .45s,transform .45s}
+.header.scrolled{background:rgba(9,11,18,.78);border-color:#ffffff18;backdrop-filter:blur(24px) saturate(145%);color:#fff}
+.header.scrolled .nav{color:#c4cad8}
+.header.scrolled .nav a:hover{color:#fff}
+.header.scrolled .brand small{color:#8d97aa}
+.header.scrolled .nav-cta{background:#f4f6ff;color:#10131b!important}
+.header.scrolled .theme-toggle{color:#fff;border-color:#ffffff2b}
+.hero{isolation:isolate;min-height:900px;height:100svh;max-height:1120px;background:radial-gradient(ellipse at 76% 42%,#17254b 0%,transparent 39%),radial-gradient(ellipse at 12% 90%,#101c36 0%,transparent 40%),linear-gradient(125deg,#080a11 0%,#0b1020 54%,#090b13 100%);color:#f7f8fc}
+.hero:before{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;background:linear-gradient(90deg,transparent 49.95%,#a8c1ff0b 50%,transparent 50.05%),linear-gradient(#a8c1ff08 1px,transparent 1px);background-size:100% 100%,100% 100px;mask-image:linear-gradient(to bottom,transparent,#000 15%,#000 75%,transparent)}
+.hero:after{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;background:radial-gradient(450px circle at var(--mx,70%) var(--my,48%),#799bff18,transparent 70%)}
+.hero-glow{width:850px;height:850px;right:-80px;background:radial-gradient(circle,#416de755 0%,#416de71a 36%,transparent 70%);filter:blur(22px);opacity:.9}
+.hero-orbit{width:min(64vw,820px);border-color:#9db9ff32;box-shadow:0 0 90px #537cff0c,inset 0 0 70px #537cff08}
+.hero-orbit:before,.hero-orbit:after{border-color:#9db9ff24}
+.orbit-dot{background:#d9e8ff;box-shadow:0 0 25px 6px #83a6ff99}
+.hero-content{z-index:3}
+.eyebrow{color:#aebde0}
+.eyebrow:before{background:#8faeff;box-shadow:0 0 15px #8faeff}
+.hero h1{font-size:clamp(65px,9.3vw,132px);line-height:.99;letter-spacing:-.105em;text-shadow:0 15px 70px #0005}
+.hero h1 .blue{background:linear-gradient(100deg,#fff 0%,#a9c2ff 42%,#72a3ff 75%,#a3e8f0 100%);background-clip:text;-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 0 35px #789bff22)}
+.hero-desc{color:#aeb8ce;font-size:16px;line-height:2}
+.hero-actions .btn-primary{background:#f3f6ff;color:#101522;box-shadow:0 12px 36px #9bb6ff22}
+.hero-actions .btn-primary:hover{background:#fff;box-shadow:0 18px 50px #9bb6ff44}
+.hero-actions .text-link{color:#c1cbe0;transition:color .25s,letter-spacing .25s}
+.hero-actions .text-link:hover{color:#fff;letter-spacing:.02em}
+.hero-side{color:#ffffff0b;right:7%;font-size:clamp(130px,21vw,300px);text-shadow:0 0 90px #8aaaff13}
+.hero-index,.scroll-cue{color:#8795b4}
+.scroll-cue:before{background:linear-gradient(#a8c2ff,transparent)}
+.header:not(.scrolled){color:#171b25}
+.header:not(.scrolled) .nav{color:#515968}
+.header:not(.scrolled) .nav-cta{background:#11151f}
+.header:not(.scrolled) .theme-toggle{color:#303847}
+.section,.marquee-wrap,.footer{position:relative;z-index:1}
+.section{overflow:clip}
+.section-kicker{letter-spacing:.2em}
+.intro{background:linear-gradient(180deg,#fff 0%,#f8faff 100%)}
+.intro .statement strong{background:linear-gradient(100deg,#111722,#4c628f);background-clip:text;-webkit-background-clip:text;color:transparent}
+.marquee-wrap{position:relative}
+.marquee{animation-duration:23s}
+.marquee span{letter-spacing:-.075em}
+.principles{background:linear-gradient(135deg,#f0f3fa,#f8faff 60%,#e9efff)}
+.principle{transition:padding .45s var(--ease),background .35s,border-color .35s}
+.principle:hover{padding-left:22px;background:linear-gradient(90deg,#ffffff99,transparent);border-color:#b7c8f5}
+.service{background:radial-gradient(ellipse at 82% 15%,#1a2b52 0%,transparent 34%),linear-gradient(145deg,#080b13,#0d1220 52%,#080a10);isolation:isolate}
+.service:after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.18;background:linear-gradient(#9bb6ff10 1px,transparent 1px),linear-gradient(90deg,#9bb6ff10 1px,transparent 1px);background-size:72px 72px;mask-image:linear-gradient(to bottom,#000,transparent 80%)}
+.service-head,.service-feature{z-index:1}
+.service-head{align-items:end}
+.service-head h2{color:#f4f6ff}
+.service-head .section-lead{color:#aab4c8}
+.service-feature{border-radius:30px;min-height:480px;box-shadow:0 35px 100px #0004;transform-style:preserve-3d;will-change:transform;transition:border-color .5s,box-shadow .5s}
+.service-feature:hover{border-color:#ffffff3c;box-shadow:0 45px 120px #0007}
+.service-feature:after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(450px circle at var(--px,50%) var(--py,50%),#ffffff14,transparent 65%);transition:opacity .35s}
+.service-feature:hover:after{opacity:1}
+.service-copy{position:relative;z-index:2}
+.service-copy h3{transition:transform .5s var(--ease),letter-spacing .5s}
+.service-feature:hover .service-copy h3{transform:translateX(8px);letter-spacing:-.09em}
+.service-link{transition:gap .3s,color .3s}
+.service-link:hover{gap:23px;color:#d8e5ff}
+.service-art{perspective:1100px}
+.dashboard,.modu-library,.hongbonet-preview,.rocon-preview,.hospace-window{will-change:transform;transition:transform .65s var(--ease),box-shadow .65s}
+.service-feature:hover .dashboard{transform:rotateY(-4deg) rotateX(1deg) translateY(-9px) scale(1.025);box-shadow:0 45px 110px #0006}
+.service-feature:hover .modu-library{transform:rotateY(4deg) rotateX(1deg) translateY(-9px) scale(1.025)}
+.service-feature:hover .hongbonet-preview{transform:rotateY(-4deg) rotateX(1deg) translateY(-9px) scale(1.025)}
+.service-feature:hover .rocon-preview{transform:rotateY(-4deg) rotateX(1deg) translateY(-9px) scale(1.025)}
+/* Stacked sticky service showcase */
+@media(min-width:1000px){
+ .service{padding-bottom:190px}
+ .service-feature{position:sticky;top:112px;margin-bottom:26px}
+ .service-feature:nth-of-type(2){top:126px}
+ .service-feature:nth-of-type(3){top:140px}
+ .service-feature:nth-of-type(4){top:154px}
+ .service-feature:nth-of-type(5){top:168px}
+}
+.hospace-feature{background:radial-gradient(ellipse at 76% 50%,#164b5b 0%,transparent 44%),linear-gradient(120deg,#0c202a,#101b2b 58%,#0b121e);border-color:#8de9ef35}
+.hospace-feature .service-label{color:#8de9ef}
+.hospace-feature .service-copy h3{color:#f3fdff}
+.hospace-art-glow{position:absolute;width:460px;height:460px;border-radius:50%;background:radial-gradient(circle,#48d5e844,#3d92b522 45%,transparent 72%);filter:blur(9px);animation:breathe 6s ease-in-out infinite alternate}
+.hospace-window{position:relative;width:min(84%,440px);min-height:300px;padding:19px;border:1px solid #a2eff044;border-radius:22px;background:linear-gradient(145deg,#ffffff20,#ffffff05);backdrop-filter:blur(24px);box-shadow:0 35px 90px #0006;transform:rotateY(-11deg) rotateX(4deg);animation:float 7s ease-in-out infinite}
+.hospace-window-top{display:flex;align-items:center;gap:10px;padding-bottom:15px;border-bottom:1px solid #ffffff1b}
+.hospace-symbol{width:28px;height:28px;display:grid;place-items:center;border-radius:9px;background:#dffcff;color:#10242c;font-weight:900}
+.hospace-window-top b{font:9px "DM Sans",sans-serif;letter-spacing:.14em;color:#c9faff}
+.hospace-window-top i{width:7px;height:7px;border-radius:50%;background:#8de9ef;box-shadow:0 0 15px #8de9ef;margin-left:auto}
+.hospace-window-main{position:relative;padding:34px 12px 28px;display:grid;gap:8px;overflow:hidden}
+.hospace-window-main>span{font-size:9px;letter-spacing:.2em;color:#a4d9e2;font-weight:800}
+.hospace-window-main strong{font-size:clamp(34px,4vw,54px);line-height:.94;letter-spacing:-.09em;color:#f3fdff;z-index:1}
+.hospace-window-main em{font-style:normal;color:transparent;-webkit-text-stroke:1px #a9edf4}
+.hospace-window-orbit{position:absolute;width:210px;height:90px;border:1px solid #a6f3f255;border-radius:50%;right:-35px;top:22px;transform:rotate(-25deg) rotateX(62deg);animation:orbit 15s linear infinite}
+.hospace-window-orbit b{position:absolute;top:10%;left:20%;width:8px;height:8px;border-radius:50%;background:#c9ffff;box-shadow:0 0 20px #8de9ef}
+.hospace-window-bottom{display:flex;justify-content:space-between;gap:10px;border-top:1px solid #ffffff1b;padding:13px 3px 0;color:#9abac7;font:7px "DM Sans",sans-serif;letter-spacing:.12em}
+.hospace-window-bottom b{color:#a9edf4}
+.platform{background:linear-gradient(180deg,#fff,#f7f9fd)}
+.platform-item{position:relative;overflow:hidden;transform-style:preserve-3d;transition:transform .55s var(--ease),box-shadow .55s,border-color .35s}
+.platform-item:before{content:"";position:absolute;inset:-1px;opacity:0;background:radial-gradient(260px circle at var(--px,50%) var(--py,50%),#6c8fff24,transparent 70%);transition:opacity .35s;pointer-events:none}
+.platform-item:hover{transform:translateY(-9px) rotateX(2deg);box-shadow:0 30px 65px #1a2c5014;border-color:#b7c9fa}
+.platform-item:hover:before{opacity:1}
+.outlook{background:radial-gradient(ellipse at 80% 45%,#d4e0ff,#edf2ff 54%,#e8eefb)}
+.outlook-quote span{background:linear-gradient(100deg,#386df4,#7b9dff);background-clip:text;-webkit-background-clip:text;color:transparent}
+.closing{background:radial-gradient(ellipse at 50% 0%,#e5ecff,#fff 58%);overflow:hidden}
+.closing h2 span{background:linear-gradient(100deg,#356df3,#8aaaff 65%,#4c8fba);background-clip:text;-webkit-background-clip:text;color:transparent}
+.contact-section{background:#0b0f18;color:#f3f6ff}
+.contact-section .section-kicker{color:#9eb7ff}
+.contact-section h2{color:#f5f7ff}
+.contact-section .section-lead{color:#a5afc3}
+.contact-form{background:#141b2b!important;border-color:#ffffff1b!important;box-shadow:0 30px 90px #0005!important}
+.contact-form label{color:#d4dced!important}
+.contact-form input,.contact-form textarea,.contact-form select{background:#0a101d!important;color:#f5f7ff!important;border-color:#ffffff24!important}
+.contact-form input:focus,.contact-form textarea:focus,.contact-form select:focus{border-color:#8ba8ff!important;box-shadow:0 0 0 3px #8ba8ff22!important}
+.contact-form-head p,.contact-form-bottom p,.contact-privacy{color:#9aa8c2!important}
+.footer{background:#070a11;color:#e8edf8;border-color:#ffffff15}
+.footer .brand small,.footer-note,.footer-bottom{color:#8895ae}
+.footer .brand-logo{box-shadow:0 2px 15px #8aaaff22}
+[data-motion]{opacity:0;transform:translateY(34px);filter:blur(5px);transition:opacity .9s var(--ease),transform .9s var(--ease),filter .9s}
+[data-motion].motion-in{opacity:1;transform:none;filter:none}
+.hero .hero-content>*{animation:hero-enter 1s var(--ease) both}
+.hero .hero-content>*:nth-child(1){animation-delay:.08s}
+.hero .hero-content>*:nth-child(2){animation-delay:.18s}
+.hero .hero-content>*:nth-child(3){animation-delay:.3s}
+.hero .hero-content>*:nth-child(4){animation-delay:.42s}
+.hero-orbit{animation:orbit 42s linear infinite}
+@keyframes hero-enter{from{opacity:0;transform:translateY(28px);filter:blur(8px)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes breathe{from{transform:translateY(-48%) scale(.94);opacity:.7}to{transform:translateY(-48%) scale(1.08);opacity:1}}
+@keyframes orbit{to{rotate:342deg}}
+@supports(animation-timeline:view()){
+ .section-kicker,.section h2,.section-lead,.statement,.principle,.platform-item,.outlook-quote,.closing h2{animation:scroll-reveal linear both;animation-timeline:view();animation-range:entry 0% cover 32%}
+ @keyframes scroll-reveal{from{opacity:.25;translate:0 45px;filter:blur(4px)}to{opacity:1;translate:0 0;filter:blur(0)}}
+ .progress i{animation:scroll-progress linear both;animation-timeline:scroll(root block)}
+ @keyframes scroll-progress{to{width:100%}}
+}
+@media(max-width:999px){.service-feature{margin-bottom:22px}.service{padding-bottom:100px}}
+@media(max-width:800px){
+ .hero{min-height:760px;height:auto;padding-top:150px;padding-bottom:120px}
+ .hero h1{font-size:clamp(57px,12vw,86px)}
+ .hero-orbit{width:100vw;right:-40%;opacity:.65}
+ .hero-side{right:4%;font-size:30vw}
+ .service-feature{min-height:0}
+ .service-copy{padding:38px 30px}
+ .service-art{min-height:330px}
+ .hospace-window{width:88%;min-height:270px}
+ .contact-section{padding-top:90px;padding-bottom:90px}
+}
+@media(max-width:560px){
+ .hero{padding-left:24px;padding-right:24px;min-height:720px}
+ .hero h1{font-size:clamp(51px,13vw,72px)}
+ .hero-desc{font-size:14px}
+ .hero-actions{align-items:flex-start;flex-direction:column;gap:18px}
+ .hero-index{right:24px;bottom:28px;font-size:8px}
+ .scroll-cue{left:24px;bottom:26px}
+ .section{padding-top:95px;padding-bottom:95px}
+ .service-feature{border-radius:22px}
+ .service-copy{padding:32px 24px}
+ .service-art{min-height:285px}
+ .hospace-window{padding:15px;min-height:245px}
+ .hospace-window-main{padding:27px 8px 22px}
+ .hospace-window-bottom{font-size:6px}
+ .footer{padding-left:24px;padding-right:24px}
+}
+@media(prefers-reduced-motion:reduce){
+ #group-stars{display:none}
+ *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+ [data-motion]{opacity:1;transform:none;filter:none}
+}
+
 </style>
 </head>
 <body>
@@ -246,7 +415,7 @@ html[data-theme="dark"] .text-link{color:#c5c5ca}
 <button class="theme-toggle" id="themeToggle" type="button" aria-label="다크 모드 전환" title="다크 모드 전환">◐</button>
 </nav>
 </header>
-<main id="top">
+<main id="top"><canvas id="group-stars" aria-hidden="true"></canvas>
 <section class="hero">
 <div class="hero-glow"></div><div class="hero-orbit"><i class="orbit-dot"></i></div>
 <div class="hero-content">
@@ -256,7 +425,7 @@ html[data-theme="dark"] .text-link{color:#c5c5ca}
 <div class="hero-actions"><a class="btn btn-primary" href="#about">TEND GROUP 알아보기 <span class="btn-arrow">↘</span></a><a class="text-link" href="#services">우리가 만드는 것</a></div>
 </div>
 <div class="hero-side">TEND</div>
-<div class="scroll-cue">SCROLL TO EXPLORE</div><div class="hero-index">01 — 05 / GROUP INTRODUCTION</div>
+<div class="scroll-cue">SCROLL TO EXPLORE</div><div class="hero-index">01 — 06 / GROUP & SERVICES</div>
 </section>
 <section class="section intro" id="about">
 <div class="intro-top">
@@ -281,7 +450,7 @@ html[data-theme="dark"] .text-link{color:#c5c5ca}
 <section class="section service" id="services">
 <div class="service-head">
 <div class="reveal"><div class="section-kicker">03 / OUR SERVICE</div><h2>생각을 서비스로,<br>경험을 더 나은 방향으로.</h2></div>
-<p class="section-lead reveal reveal-delay-1">TEND GROUP은 서로 다른 필요에 맞춘 디지털 서비스를 만듭니다.<br>TEND와 MODU를 통해 더 편리한 온라인 경험을 제공합니다.</p>
+<p class="section-lead reveal reveal-delay-1">TEND GROUP은 서로 다른 필요에 맞춘 디지털 서비스를 만듭니다.<br>TEND GROUP과 TEND, MODU, 홍보넷, ROCON, HOSPACE가 각자의 영역에서 더 나은 온라인 경험을 만듭니다.</p>
 </div>
 <div class="service-feature reveal">
 <div class="service-copy">
@@ -354,6 +523,24 @@ html[data-theme="dark"] .text-link{color:#c5c5ca}
 <div class="rocon-preview-title"><small>ROBLOX MANAGEMENT</small><strong>게임 운영을<br>한곳에서 관리하다.</strong></div>
 <div class="rocon-panel"><div class="rocon-panel-card"><small>GAME CONNECTION</small><b>연동 관리</b></div><div class="rocon-panel-card"><small>SERVER TOOLS</small><b>운영 도구</b></div></div>
 <div class="rocon-preview-bottom"><span>ROBLOX MANAGEMENT PLATFORM</span><b>ROCON</b></div>
+</div>
+</div>
+</div>
+
+<div class="service-feature hospace-feature reveal">
+<div class="service-copy">
+<span class="service-label">05 / PERSONAL WEB SPACE</span>
+<h3>HOSPACE<span style="color:#8de9ef">.</span></h3>
+<p>누구나 자신만의 웹 공간을 만들고 가꿀 수 있도록 기획한 웹 호스팅 서비스입니다. 나만의 주소에서 HTML, CSS, JavaScript로 아이디어를 펼치고 하나의 페이지로 완성하는 경험을 제공합니다.</p>
+<div class="service-tags"><span>개인 웹 공간</span><span>HTML · CSS · JS</span><span>나만의 주소</span><span>웹 퍼블리싱</span></div>
+<a class="service-link" href="https://hospace.tendsite.shop/" target="_blank" rel="noopener">HOSPACE 살펴보기 <span>↗</span></a>
+</div>
+<div class="service-art hospace-art" aria-hidden="true">
+<div class="hospace-art-glow"></div>
+<div class="hospace-window">
+<div class="hospace-window-top"><span class="hospace-symbol">H</span><b>HOSPACE / YOUR WEB SPACE</b><i></i></div>
+<div class="hospace-window-main"><span>YOUR IDEAS,</span><strong>YOUR<br><em>UNIVERSE.</em></strong><div class="hospace-window-orbit"><b></b></div></div>
+<div class="hospace-window-bottom"><span>PERSONAL WEB SPACE</span><b>CREATE · BUILD · SHARE</b></div>
 </div>
 </div>
 </div>
@@ -444,6 +631,37 @@ const observer=new IntersectionObserver(entries=>{
  });
 },{threshold:.14,rootMargin:'0px 0px -35px 0px'});
 document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+</script>
+<script>
+
+/* Full-page interaction layer — no animation libraries */
+(()=>{
+ const root=document.documentElement,hero=document.querySelector('.hero'),canvas=document.getElementById('group-stars');
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const fine=matchMedia('(pointer:fine)').matches;
+ if(canvas&&!reduce){
+  const ctx=canvas.getContext('2d');let w=0,h=0,dpr=1,stars=[];
+  const resize=()=>{dpr=Math.min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;canvas.width=w*dpr;canvas.height=h*dpr;canvas.style.width=w+'px';canvas.style.height=h+'px';ctx.setTransform(dpr,0,0,dpr,0,0);stars=Array.from({length:Math.min(170,Math.floor(w*h/9000))},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.15+.2,a:Math.random()*6,s:.3+Math.random()*1.3}))};
+  let frame=0;const draw=t=>{ctx.clearRect(0,0,w,h);for(const p of stars){const alpha=.18+(Math.sin(t*.0007*p.s+p.a)+1)*.19;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle='rgba(190,211,255,'+alpha+')';ctx.fill()}frame=requestAnimationFrame(draw)};
+  resize();frame=requestAnimationFrame(draw);addEventListener('resize',resize,{passive:true});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelAnimationFrame(frame);else frame=requestAnimationFrame(draw)});
+ }
+ if(hero&&fine){hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();hero.style.setProperty('--mx',(e.clientX-r.left)+'px');hero.style.setProperty('--my',(e.clientY-r.top)+'px');const orbit=hero.querySelector('.hero-orbit');if(orbit){const x=(e.clientX/innerWidth-.5)*9,y=(e.clientY/innerHeight-.5)*8;orbit.style.translate=x+'px '+y+'px'}},{passive:true});hero.addEventListener('pointerleave',()=>{const orbit=hero.querySelector('.hero-orbit');if(orbit)orbit.style.translate='0 0'})}
+ const revealTargets=document.querySelectorAll('.intro-top,.statement,.principle,.service-head,.service-feature,.platform-top,.platform-item,.outlook-inner>*,.closing>div,.contact-intro,.contact-form,.footer-top,.footer-bottom');
+ revealTargets.forEach((el,i)=>{el.setAttribute('data-motion','');el.style.transitionDelay=(i%4)*65+'ms'});
+ if('IntersectionObserver'in window){const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('motion-in');observer.unobserve(entry.target)}}),{threshold:.12,rootMargin:'0px 0px -7% 0px'});revealTargets.forEach(el=>observer.observe(el))}else revealTargets.forEach(el=>el.classList.add('motion-in'));
+ if(fine){
+  document.querySelectorAll('.service-feature,.platform-item,.principle').forEach(card=>{
+   card.addEventListener('pointermove',e=>{const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;card.style.setProperty('--px',(x*100)+'%');card.style.setProperty('--py',(y*100)+'%');if(card.classList.contains('service-feature'))card.style.transform='perspective(1400px) rotateX('+((.5-y)*1.8)+'deg) rotateY('+((x-.5)*2.4)+'deg) translateY(-2px)'},{passive:true});
+   card.addEventListener('pointerleave',()=>{card.style.transform=''});
+  });
+  document.querySelectorAll('.btn,.nav-cta,.service-link').forEach(el=>{el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect(),x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2;el.style.translate=(x*.08)+'px '+(y*.12)+'px'},{passive:true});el.addEventListener('pointerleave',()=>el.style.translate='')});
+ }
+ const themeButton=document.getElementById('themeToggle');
+ if(themeButton&&document.startViewTransition){themeButton.addEventListener('click',()=>{const next=document.documentElement.dataset.theme==='dark'?'light':'dark';document.startViewTransition(()=>{document.documentElement.dataset.theme=next;try{localStorage.setItem('tend-group-theme',next)}catch(e){}themeButton.textContent=next==='dark'?'☼':'◐'})},{capture:true})}
+ document.querySelectorAll('a[href^="#"]').forEach(link=>link.addEventListener('click',e=>{const target=document.querySelector(link.getAttribute('href'));if(!target)return;e.preventDefault();target.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});history.replaceState(null,'',link.getAttribute('href'))}));
+})();
+
 </script>
 </body>
 </html>

@@ -48,6 +48,7 @@ h1{font-size:32px;line-height:1.25;font-weight:400;letter-spacing:-1.1px;margin:
         <div class="field"><label for="email">이메일</label><input id="email" type="email" autocomplete="email" placeholder="이메일 주소" required></div>
         <div class="field" id="name-field" hidden><label for="display-name">이름</label><input id="display-name" type="text" autocomplete="name" maxlength="32" placeholder="표시할 이름"></div>
         <div class="field"><label for="password">비밀번호</label><input id="password" type="password" autocomplete="current-password" minlength="8" placeholder="비밀번호" required></div>
+        <div class="field hidden" id="code-field"><label for="verify-code">이메일 인증 코드</label><input id="verify-code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="6자리 인증 코드"></div>
         <div class="rowline"><button type="button" class="linkbtn" id="forgot">비밀번호를 잊으셨나요?</button><span></span></div>
         <div class="actions"><button type="button" class="secondary" id="switch-mode">계정 만들기</button><button class="primary" id="submit" type="submit">다음</button></div>
       </form>
@@ -80,13 +81,15 @@ const supabase = createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { persistSessi
 const $ = id => document.getElementById(id);
 let mode = "login";
 let currentUser = null;
+let otpSent = false;
 
 function message(text, ok=false, target="notice") {
   const el = $(target); el.textContent = text; el.className = "notice show" + (ok ? " ok" : "");
 }
 function clearMessage(target="notice") { const el=$(target); el.textContent=""; el.className="notice"; }
 function setMode(next) {
-  mode = next; clearMessage();
+  mode = next; otpSent = false; clearMessage();
+  $("code-field").classList.add("hidden"); $("verify-code").required = false; $("verify-code").value = "";
   const signup = mode === "signup";
   $("heading").textContent = signup ? "계정 만들기" : "로그인";
   $("subheading").textContent = signup ? "TEND GROUP 계정을 생성하세요." : "TEND GROUP 계정으로 계속하세요.";
@@ -95,7 +98,7 @@ function setMode(next) {
   $("password").autocomplete = signup ? "new-password" : "current-password";
   $("forgot").classList.toggle("hidden", signup);
   $("switch-mode").textContent = signup ? "로그인으로 돌아가기" : "계정 만들기";
-  $("submit").textContent = signup ? "계정 만들기" : "다음";
+  $("submit").textContent = signup ? "인증 코드 받기" : "다음";
   $("side-title").innerHTML = signup ? "새로운 계정으로<br>시작하세요" : "하나의 계정으로<br>더 간편하게";
 }
 $("switch-mode").addEventListener("click", () => setMode(mode === "login" ? "signup" : "login"));
@@ -108,20 +111,33 @@ $("auth-form").addEventListener("submit", async e => {
   try {
     if (mode === "signup") {
       const displayName = $("display-name").value.trim();
-      const { data, error } = await supabase.auth.signUp({
-        email, password,
-        options: { data: { display_name: displayName }, emailRedirectTo: location.origin + location.pathname }
+      const action = otpSent ? "complete" : "send";
+      const response = await fetch(SUPABASE_URL + "/functions/v1/tend-group-id-email", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "apikey": SUPABASE_KEY },
+        body: JSON.stringify({ action, email, password, display_name: displayName, code: $("verify-code").value.trim() })
       });
-      if (error) throw error;
-      if (data.session) await loadAccount(data.user);
-      else message("인증 메일을 보냈어요. 이메일에서 인증을 완료한 뒤 로그인해 주세요.", true);
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error || "인증 요청을 처리하지 못했어요.");
+      if (!otpSent) {
+        otpSent = true;
+        $("code-field").classList.remove("hidden");
+        $("verify-code").required = true;
+        $("submit").textContent = "인증하고 계정 만들기";
+        message("인증 코드를 이메일로 보냈어요. 10분 안에 입력해 주세요.", true);
+      } else {
+        message("회원가입이 완료됐어요. 로그인해 주세요.", true);
+        setMode("login");
+        $("email").value = email;
+        $("password").value = "";
+      }
     } else {
       const { data, error } = await supabase.auth.signInWithPassword({ email, password });
       if (error) throw error;
       await loadAccount(data.user);
     }
   } catch (err) { message(friendlyError(err)); }
-  finally { $("submit").disabled = false; $("submit").textContent = mode === "signup" ? "계정 만들기" : "다음"; }
+  finally { $("submit").disabled = false; $("submit").textContent = mode === "signup" ? (otpSent ? "인증하고 계정 만들기" : "인증 코드 받기") : "다음"; }
 });
 
 $("forgot").addEventListener("click", async () => {

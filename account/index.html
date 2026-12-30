@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="TEND GROUP ID — 하나의 계정으로 TEND GROUP 서비스를 이용하세요.">
+<title>TEND GROUP ID</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{font-family:"Google Sans","Noto Sans KR",Arial,sans-serif;color:#202124;background:#fff;font-synthesis:none;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;--blue:#0b57d0;--blue-hover:#0842a0;--line:#dadce0;--muted:#5f6368;--surface:#f8fafd}
+*{box-sizing:border-box}body{margin:0;min-height:100vh}button,input{font:inherit}button{cursor:pointer}
+.topbar{height:64px;padding:0 32px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #f1f3f4}
+.brand{display:flex;align-items:center;gap:10px;font-size:18px;font-weight:600;letter-spacing:-.5px}.brandmark{width:30px;height:30px;border-radius:9px;background:#202124;color:#fff;display:grid;place-items:center;font-weight:700;font-size:16px}.brand span:last-child{color:#5f6368;font-weight:400}
+.top-right{font-size:13px;color:var(--muted)}
+main{min-height:calc(100vh - 64px);display:grid;place-items:center;padding:44px 20px 70px}
+.panel{width:min(100%,960px);min-height:530px;border:1px solid var(--line);border-radius:28px;display:grid;grid-template-columns:1fr 1fr;overflow:hidden;background:#fff}
+.left{padding:48px 44px 40px;display:flex;flex-direction:column}.right{padding:54px 42px;background:#f8fafd;display:flex;flex-direction:column;justify-content:center}
+.logo-large{width:44px;height:44px;border-radius:13px;background:#202124;color:white;display:grid;place-items:center;font-size:23px;font-weight:700;margin-bottom:34px}
+h1{font-size:32px;line-height:1.25;font-weight:400;letter-spacing:-1.1px;margin:0 0 10px}.sub{font-size:14px;line-height:1.65;color:var(--muted);margin:0 0 32px}
+.field{margin:0 0 18px}.field label{display:block;font-size:13px;color:#3c4043;margin:0 0 8px}.field input{width:100%;height:54px;border:1px solid #747775;border-radius:5px;padding:0 14px;font-size:15px;outline:none;background:#fff}.field input:focus{border:2px solid var(--blue);padding:0 13px}.field input::placeholder{color:#80868b}
+.rowline{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:3px 0 24px}.linkbtn{border:0;background:none;color:var(--blue);font-size:13px;font-weight:600;padding:8px 0}.linkbtn:hover{text-decoration:underline}
+.primary{border:0;background:var(--blue);color:#fff;border-radius:24px;height:42px;padding:0 24px;font-size:14px;font-weight:600;min-width:94px}.primary:hover{background:var(--blue-hover);box-shadow:0 1px 2px #0002}
+.actions{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:26px}
+.secondary{border:0;background:transparent;color:var(--blue);font-size:14px;font-weight:600;padding:10px 12px;border-radius:22px}.secondary:hover{background:#f1f5fe}
+.notice{display:none;border-radius:8px;padding:11px 13px;font-size:13px;line-height:1.5;margin:0 0 16px;background:#fce8e6;color:#b3261e}.notice.show{display:block}.notice.ok{background:#e6f4ea;color:#137333}
+.side-art{width:100%;max-width:290px;margin:0 auto 26px;aspect-ratio:1.2;position:relative;display:grid;place-items:center}.orbit{position:absolute;border:1px solid #c8d7f3;border-radius:50%;width:78%;height:78%;transform:rotate(-25deg)}.orbit:after{content:"";position:absolute;width:13px;height:13px;border-radius:50%;background:#4285f4;top:14%;right:12%;box-shadow:0 0 0 7px #4285f41a}.tile{width:128px;height:128px;border-radius:30px;background:#fff;box-shadow:0 12px 40px #1a3c7020;display:grid;place-items:center;position:relative}.tile-inner{width:68px;height:68px;border-radius:22px;background:#202124;color:white;display:grid;place-items:center;font-size:36px;font-weight:700}.side-title{text-align:center;font-size:22px;line-height:1.4;font-weight:500;letter-spacing:-.6px;margin:0 0 10px}.side-copy{text-align:center;font-size:14px;line-height:1.7;color:var(--muted);max-width:300px;margin:0 auto}
+.hidden{display:none!important}.profile-head{display:flex;align-items:center;gap:14px;margin-bottom:28px}.avatar{width:52px;height:52px;border-radius:50%;background:#d3e3fd;color:#174ea6;display:grid;place-items:center;font-size:21px;font-weight:600}.account-email{font-size:13px;color:var(--muted);margin-top:4px}.settings-card{border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:14px}.settings-card h3{font-size:15px;font-weight:600;margin:0 0 6px}.settings-card p{font-size:13px;color:var(--muted);line-height:1.6;margin:0}.setting-line{display:flex;justify-content:space-between;align-items:center;gap:12px}.danger{color:#b3261e}.footer{position:fixed;bottom:0;left:0;right:0;padding:13px 24px;display:flex;justify-content:center;gap:22px;background:#ffffffed;font-size:12px;color:#70757a}.footer a{color:inherit;text-decoration:none}.footer a:hover{text-decoration:underline}
+@media(max-width:720px){.topbar{padding:0 18px}.top-right{display:none}main{padding:22px 14px 66px;align-items:start}.panel{grid-template-columns:1fr;border-radius:22px;min-height:0}.left{padding:30px 24px 26px;min-height:530px}.right{padding:26px 24px 30px}.side-art{max-width:180px;margin-bottom:14px}.tile{width:92px;height:92px;border-radius:23px}.tile-inner{width:52px;height:52px;border-radius:17px;font-size:28px}h1{font-size:28px}.footer{position:static;flex-wrap:wrap;padding:15px 10px 20px}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><div class="brandmark">T</div><div>TEND GROUP <span>ID</span></div></div>
+  <div class="top-right">TEND GROUP 계정 서비스</div>
+</header>
+<main>
+<section class="panel">
+  <div class="left">
+    <div class="logo-large">T</div>
+    <div id="auth-view">
+      <h1 id="heading">로그인</h1>
+      <p class="sub" id="subheading">TEND GROUP 계정으로 계속하세요.</p>
+      <div class="notice" id="notice" role="status"></div>
+      <form id="auth-form">
+        <div class="field"><label for="email">이메일</label><input id="email" type="email" autocomplete="email" placeholder="이메일 주소" required></div>
+        <div class="field" id="name-field" hidden><label for="display-name">이름</label><input id="display-name" type="text" autocomplete="name" maxlength="32" placeholder="표시할 이름"></div>
+        <div class="field"><label for="password">비밀번호</label><input id="password" type="password" autocomplete="current-password" minlength="8" placeholder="비밀번호" required></div>
+        <div class="rowline"><button type="button" class="linkbtn" id="forgot">비밀번호를 잊으셨나요?</button><span></span></div>
+        <div class="actions"><button type="button" class="secondary" id="switch-mode">계정 만들기</button><button class="primary" id="submit" type="submit">다음</button></div>
+      </form>
+    </div>
+    <div id="account-view" class="hidden">
+      <h1>내 계정</h1><p class="sub">TEND GROUP 계정 정보를 관리하세요.</p>
+      <div class="notice" id="account-notice" role="status"></div>
+      <div class="profile-head"><div class="avatar" id="avatar">T</div><div><strong id="profile-name">사용자</strong><div class="account-email" id="profile-email"></div></div></div>
+      <div class="settings-card"><h3>프로필 정보</h3><div class="field" style="margin:14px 0 0"><label for="profile-input">이름</label><input id="profile-input" maxlength="32" placeholder="표시할 이름"></div><div style="display:flex;justify-content:flex-end;margin-top:12px"><button class="primary" id="save-profile">저장</button></div></div>
+      <div class="settings-card"><div class="setting-line"><div><h3>계정 보안</h3><p>비밀번호 변경 및 계정 보호 설정</p></div><button class="linkbtn" id="change-password">비밀번호 변경</button></div></div>
+      <div class="settings-card"><h3>연결된 서비스</h3><p>서비스 연동 기능은 순차적으로 제공될 예정입니다.</p></div>
+      <div class="actions"><button class="secondary danger" id="logout">로그아웃</button><span></span></div>
+    </div>
+  </div>
+  <aside class="right">
+    <div class="side-art"><div class="orbit"></div><div class="tile"><div class="tile-inner">T</div></div></div>
+    <h2 class="side-title" id="side-title">하나의 계정으로<br>더 간편하게</h2>
+    <p class="side-copy" id="side-copy">TEND GROUP 계정 하나로 다양한 서비스를 편리하게 이용하세요.</p>
+  </aside>
+</section>
+</main>
+<footer class="footer"><span>© TEND GROUP</span><a href="https://tendsite.shop/">TEND GROUP 홈</a><a href="mailto:support@tendsite.shop">도움말</a></footer>
+<script type="module">
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2.57.4";
+
+const SUPABASE_URL = "https://jdzkfwstfdhumxaahltu.supabase.co";
+const SUPABASE_KEY = "sb_publishable_iy5gzAfji-A37-jrTc2Blw_0vWMDumm";
+const supabase = createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } });
+
+const $ = id => document.getElementById(id);
+let mode = "login";
+let currentUser = null;
+
+function message(text, ok=false, target="notice") {
+  const el = $(target); el.textContent = text; el.className = "notice show" + (ok ? " ok" : "");
+}
+function clearMessage(target="notice") { const el=$(target); el.textContent=""; el.className="notice"; }
+function setMode(next) {
+  mode = next; clearMessage();
+  const signup = mode === "signup";
+  $("heading").textContent = signup ? "계정 만들기" : "로그인";
+  $("subheading").textContent = signup ? "TEND GROUP 계정을 생성하세요." : "TEND GROUP 계정으로 계속하세요.";
+  $("name-field").hidden = !signup;
+  $("display-name").required = signup;
+  $("password").autocomplete = signup ? "new-password" : "current-password";
+  $("forgot").classList.toggle("hidden", signup);
+  $("switch-mode").textContent = signup ? "로그인으로 돌아가기" : "계정 만들기";
+  $("submit").textContent = signup ? "계정 만들기" : "다음";
+  $("side-title").innerHTML = signup ? "새로운 계정으로<br>시작하세요" : "하나의 계정으로<br>더 간편하게";
+}
+$("switch-mode").addEventListener("click", () => setMode(mode === "login" ? "signup" : "login"));
+
+$("auth-form").addEventListener("submit", async e => {
+  e.preventDefault(); clearMessage();
+  const email = $("email").value.trim();
+  const password = $("password").value;
+  $("submit").disabled = true; $("submit").textContent = "잠시만요…";
+  try {
+    if (mode === "signup") {
+      const displayName = $("display-name").value.trim();
+      const { data, error } = await supabase.auth.signUp({
+        email, password,
+        options: { data: { display_name: displayName }, emailRedirectTo: location.origin + location.pathname }
+      });
+      if (error) throw error;
+      if (data.session) await loadAccount(data.user);
+      else message("인증 메일을 보냈어요. 이메일에서 인증을 완료한 뒤 로그인해 주세요.", true);
+    } else {
+      const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+      if (error) throw error;
+      await loadAccount(data.user);
+    }
+  } catch (err) { message(friendlyError(err)); }
+  finally { $("submit").disabled = false; $("submit").textContent = mode === "signup" ? "계정 만들기" : "다음"; }
+});
+
+$("forgot").addEventListener("click", async () => {
+  clearMessage();
+  const email = $("email").value.trim();
+  if (!email) return message("비밀번호 재설정 링크를 받을 이메일을 먼저 입력해 주세요.");
+  const { error } = await supabase.auth.resetPasswordForEmail(email, { redirectTo: location.origin + location.pathname });
+  if (error) return message(friendlyError(error));
+  message("계정이 존재한다면 비밀번호 재설정 메일을 보냈어요.", true);
+});
+
+$("save-profile").addEventListener("click", async () => {
+  if (!currentUser) return;
+  const display_name = $("profile-input").value.trim();
+  if (!display_name) return message("이름을 입력해 주세요.", false, "account-notice");
+  const { error } = await supabase.from("tend_group_profiles").upsert({ user_id: currentUser.id, display_name, updated_at: new Date().toISOString() });
+  if (error) return message("프로필을 저장하지 못했어요. 잠시 후 다시 시도해 주세요.", false, "account-notice");
+  $("profile-name").textContent = display_name; $("avatar").textContent = display_name.slice(0,1).toUpperCase();
+  message("프로필을 저장했어요.", true, "account-notice");
+});
+$("change-password").addEventListener("click", async () => {
+  const next = prompt("새 비밀번호를 입력해 주세요. (8자 이상)");
+  if (next === null) return;
+  if (next.length < 8) return message("비밀번호는 8자 이상이어야 해요.", false, "account-notice");
+  const { error } = await supabase.auth.updateUser({ password: next });
+  if (error) return message(friendlyError(error), false, "account-notice");
+  message("비밀번호를 변경했어요.", true, "account-notice");
+});
+$("logout").addEventListener("click", async () => { await supabase.auth.signOut(); currentUser=null; $("account-view").classList.add("hidden"); $("auth-view").classList.remove("hidden"); setMode("login"); });
+
+async function loadAccount(user) {
+  currentUser = user;
+  $("auth-view").classList.add("hidden"); $("account-view").classList.remove("hidden");
+  $("profile-email").textContent = user.email || "";
+  const fallback = user.user_metadata?.display_name || (user.email || "T").split("@")[0];
+  const { data } = await supabase.from("tend_group_profiles").select("display_name").eq("user_id", user.id).maybeSingle();
+  const name = data?.display_name || fallback;
+  $("profile-name").textContent = name; $("profile-input").value = name; $("avatar").textContent = name.slice(0,1).toUpperCase();
+  if (!data) await supabase.from("tend_group_profiles").upsert({ user_id: user.id, display_name: fallback });
+  clearMessage("account-notice");
+}
+function friendlyError(err) {
+  const m = (err?.message || "").toLowerCase();
+  if (m.includes("invalid login credentials")) return "이메일 또는 비밀번호를 확인해 주세요.";
+  if (m.includes("already registered")) return "이미 가입된 이메일이에요. 로그인해 주세요.";
+  if (m.includes("password should be")) return "비밀번호는 8자 이상으로 설정해 주세요.";
+  if (m.includes("email not confirmed")) return "이메일 인증을 먼저 완료해 주세요.";
+  if (m.includes("rate limit")) return "요청이 너무 많아요. 잠시 후 다시 시도해 주세요.";
+  return err?.message || "요청을 처리하지 못했어요. 잠시 후 다시 시도해 주세요.";
+}
+const { data: { session } } = await supabase.auth.getSession();
+if (session?.user) await loadAccount(session.user);
+supabase.auth.onAuthStateChange(async (event, session) => {
+  if (event === "SIGNED_IN" && session?.user && !currentUser) await loadAccount(session.user);
+  if (event === "PASSWORD_RECOVERY") message("새 비밀번호를 설정할 수 있어요. 계정 보안에서 변경해 주세요.", true, "account-notice");
+});
+</script>
+</body>
+</html>

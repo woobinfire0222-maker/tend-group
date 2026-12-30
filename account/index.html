@@ -126,8 +126,8 @@ $("auth-form").addEventListener("submit", async e => {
         $("submit").textContent = "인증하고 계정 만들기";
         message("인증 코드를 이메일로 보냈어요. 10분 안에 입력해 주세요.", true);
       } else {
-        message("회원가입이 완료됐어요. 로그인해 주세요.", true);
         setMode("login");
+        message("회원가입이 완료됐어요. 로그인해 주세요.", true);
         $("email").value = email;
         $("password").value = "";
       }

@@ -121,7 +121,7 @@ const URL="https://jdzkfwstfdhumxaahltu.supabase.co";
 const KEY="sb_publishable_iy5gzAfji-A37-jrTc2Blw_0vWMDumm";
 const supabase=createClient(URL,KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
 const $=id=>document.getElementById(id);
-const RETURN_TARGETS={modu:"https://modu.tendsite.shop/login.html",hongbonet:"https://hongbonet.tendsite.shop/",rocon:"https://rocon.tendsite.shop/"};
+const RETURN_TARGETS={modu:"https://modu.tendsite.shop/dashboard.html",hongbonet:"https://hongbonet.tendsite.shop/",rocon:"https://rocon.tendsite.shop/"};
 const returnKey=new URLSearchParams(location.search).get("return");
 let returnSession=null;
 function showReturnChooser(u){returnSession=u;$("auth-screen").classList.remove("hidden");$("app-screen").classList.add("hidden");$("return-chooser").classList.remove("hidden");$("auth-form").classList.add("hidden");$("forgot-btn").classList.add("hidden");$("reset-form").classList.add("hidden");$("auth-title").textContent="계정 선택";$("auth-subtitle").textContent="로그인할 TEND GROUP 계정을 선택하세요.";$("return-name").textContent=u.user_metadata?.display_name||u.email?.split("@")[0]||"TEND GROUP 계정";$("return-email").textContent=u.email||"";$("return-avatar").textContent=($("return-name").textContent||"T").slice(0,1).toUpperCase();}

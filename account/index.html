@@ -33,7 +33,10 @@ main{padding:42px clamp(22px,5vw,72px) 70px;min-width:0}.page-head{display:flex;
 @media(max-width:820px){.layout{grid-template-columns:1fr}.sidebar{padding:10px 12px;border-right:0;border-bottom:1px solid #e8eaed;overflow:auto}.nav{display:flex;min-width:max-content}.nav-label,.side-bottom{display:none}.nav button{padding:0 14px;height:40px}.nav svg{display:none}main{padding:28px 18px 55px}.directory{grid-template-columns:1fr}}
 @media(max-width:520px){.topbar{padding:0 16px}.brand{font-size:16px}.brand small{font-size:14px}.top-user span{display:none}.page-head h1{font-size:26px}.card{padding:18px;border-radius:15px}.form-grid{grid-template-columns:1fr;gap:0}.message-item{grid-template-columns:38px minmax(0,1fr)}.message-meta{display:none}.auth-card{padding:25px}.profile-hero{padding:18px}.profile-big{width:62px;height:62px}}
 </style>
-</head>
+<style>
+/* Compact account header and return screen */
+.topbar{gap:10px;min-width:0}.brand{min-width:0;max-width:calc(100% - 100px)}.brand span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.top-user{min-width:0;max-width:42vw;gap:7px}.top-user span{max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.auth-card{min-width:0}.auth-card h1{line-height:1.2;overflow-wrap:anywhere}.auth-card>p{line-height:1.55;overflow-wrap:anywhere}#return-email{display:block;max-width:100%;overflow-wrap:anywhere;font-size:11px}#return-continue,#return-other{min-width:0;white-space:normal;line-height:1.35}@media(max-width:520px){.topbar{padding:0 12px}.brand{font-size:14px;max-width:calc(100% - 50px)}.brand small{font-size:12px}.top-user{max-width:44px}.top-user span{display:none}.auth-wrap{padding:20px 12px}.auth-card{padding:23px 18px;border-radius:17px}.auth-card h1{font-size:23px}.auth-card>p{font-size:12px;margin-bottom:18px}.btnrow{gap:8px}.btnrow button{min-width:0;flex:1;padding:10px 8px;font-size:11px}}
+</style></head>
 <body>
 <header class="topbar">
   <a class="brand" href="./"><img src="../TGP_20261203_224717_0002.png" alt="TEND GROUP 로고"><span>TEND GROUP <small>Account</small></span></a>
